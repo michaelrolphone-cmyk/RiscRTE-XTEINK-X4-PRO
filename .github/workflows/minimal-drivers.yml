@@ -43,6 +43,13 @@ jobs:
           ref: 0651a55513b0aa0dff1b6a9072303def08a97378
           path: .shared/installed-apps
           persist-credentials: false
+      - name: Read exact shared App Store facade fix
+        uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: d37e17de339181ef2d47751537bf130d65dffb9f
+          path: .shared/installed-facade-fix
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -95,7 +102,22 @@ jobs:
           bash .shared/installed-apps/scripts/test_installed_apps_service.sh
           bash .shared/installed-apps/scripts/test_installed_apps_install.sh
           bash .shared/installed-apps/scripts/test_installed_catalog_client.sh
-          bash .shared/installed-apps/scripts/test_app_store_installed.sh
+      - name: Qualify exact App Store declaration fix on the paired fixture
+        run: |
+          set -euo pipefail
+          path=Apps/update_installed_catalog.inc
+          test "$(git -C .shared/installed-apps rev-parse HEAD)" = 0651a55513b0aa0dff1b6a9072303def08a97378
+          test "$(git -C .shared/installed-facade-fix rev-parse HEAD)" = d37e17de339181ef2d47751537bf130d65dffb9f
+          test "$(git -C .shared/installed-apps rev-parse HEAD:"$path")" = 37784306e989c91ad5eeba443e2d62972f93799b
+          test "$(git -C .shared/installed-facade-fix rev-parse HEAD:"$path")" = a031357b6daaac5bd705b5d71a00169c8e4f438d
+          fixture="$(mktemp -d)"
+          trap 'rm -rf "$fixture"' EXIT
+          git -C .shared/installed-apps archive HEAD | tar -xf - -C "$fixture"
+          test "$(git hash-object "$fixture/$path")" = 37784306e989c91ad5eeba443e2d62972f93799b
+          git -C .shared/installed-facade-fix show HEAD:"$path" > "$fixture/$path"
+          test "$(git hash-object "$fixture/$path")" = a031357b6daaac5bd705b5d71a00169c8e4f438d
+          bash "$fixture/scripts/test_app_store_installed.sh"
+          test -z "$(git -C .shared/installed-apps status --porcelain)"
       - name: Install pinned target compiler
         run: pio pkg install --global --tool 'espressif/toolchain-xtensa-esp32s3@8.4.0+2021r2-patch5'
       - name: Build and validate ordinary Xtensa providers
