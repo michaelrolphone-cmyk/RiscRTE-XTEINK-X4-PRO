@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "origin": "GitHub Actions job 131624256756 stdout",
+  "producer_commit": "dd46a16198c41546f38191e99e11b6709fd8b79b",
+  "admission": false,
+  "layouts": {
+    "successor": {
+      "Backend": {
+        "bytes": 1416,
+        "members": [
+          {
+            "bytes": 4,
+            "name": "ns",
+            "offset": 0,
+            "type": "uint32_t"
+          },
+          {
+            "bytes": 4,
+            "name": "owner",
+            "offset": 4,
+            "type": "bool*"
+          },
+          {
+            "bytes": 40,
+            "name": "identity",
+            "offset": 8,
+            "type": "RiscAppDataMount::Identity"
+          },
+          {
+            "bytes": 232,
+            "name": "binding",
+            "offset": 48,
+            "type": "RiscExperimental::CheckedLittleFsFreshInitArtifacts::Mount"
+          },
+          {
+            "bytes": 100,
+            "name": "hash",
+            "offset": 280,
+            "type": "RiscCrypto::Sha256"
+          },
+          {
+            "bytes": 1,
+            "name": "hashing",
+            "offset": 380,
+            "type": "bool"
+          },
+          {
+            "bytes": 16,
+            "name": "incarnation",
+            "offset": 381,
+            "type": "uint8_t[]"
+          },
+          {
+            "bytes": 20,
+            "name": "hooks",
+            "offset": 400,
+            "type": "RiscStorage::AppDataFiles::Hooks"
+          },
+          {
+            "bytes": 200,
+            "name": "files",
+            "offset": 424,
+            "type": "Files"
+          },
+          {
+            "bytes": 12,
+            "name": "metadata",
+            "offset": 624,
+            "type": "Metadata"
+          },
+          {
+            "bytes": 504,
+            "name": "artifacts",
+            "offset": 640,
+            "type": "Little"
+          },
+          {
+            "bytes": 60,
+            "name": "sources",
+            "offset": 1144,
+            "type": "Sources"
+          },
+          {
+            "bytes": 208,
+            "name": "legacy",
+            "offset": 1208,
+            "type": "Legacy"
+          }
+        ],
+        "name": "RiscCpu::NativeSettingsBackend::(anonymous)::Backend"
+      },
+      "BackendState": {
+        "bytes": 2840,
+        "members": [
+          {
+            "bytes": 2832,
+            "name": "namespaces",
+            "offset": 0,
+            "type": "RiscCpu::NativeSettingsBackend::(anonymous)::Permanent<RiscCpu::NativeSettingsBackend::(anonymous namespace)::Backend>[]"
+          },
+          {
+            "bytes": 4,
+            "name": "selected",
+            "offset": 2832,
+            "type": "RiscCpu::NativeSettingsLifecycle::Admission*"
+          },
+          {
+            "bytes": 1,
+            "name": "attempted",
+            "offset": 2836,
+            "type": "bool"
+          }
+        ],
+        "name": "RiscCpu::NativeSettingsBackend::(anonymous)::State"
+      },
+      "CheckedNvsFreshSources": {
+        "bytes": 60,
+        "members": [
+          {
+            "bytes": 4,
+            "name": "ns_",
+            "offset": 0,
+            "type": "uint32_t"
+          },
+          {
+            "bytes": 8,
+            "name": "artifacts_",
+            "offset": 4,
+            "type": "RiscExperimental::FreshInitArtifactInspector"
+          },
+          {
+            "bytes": 16,
+            "name": "hooks_",
+            "offset": 12,
+            "type": "RiscExperimental::CheckedNvsFreshSources::Hooks"
+          },
+          {
+            "bytes": 4,
+            "name": "policy_",
+            "offset": 28,
+            "type": "RiscExperimental::NativeReplicaCore::DurabilityPolicy"
+          },
+          {
+            "bytes": 16,
+            "name": "owner_",
+            "offset": 32,
+            "type": "uint8_t[]"
+          },
+          {
+            "bytes": 1,
+            "name": "entered_",
+            "offset": 48,
+            "type": "bool"
+          },
+          {
+            "bytes": 1,
+            "name": "retained_",
+            "offset": 49,
+            "type": "bool"
+          },
+          {
+            "bytes": 1,
+            "name": "opened_",
+            "offset": 50,
+            "type": "bool"
+          },
+          {
+            "bytes": 4,
+            "name": "handle_",
+            "offset": 52,
+            "type": "nvs_handle_t"
+          },
+          {
+            "bytes": 4,
+            "name": "iterator_",
+            "offset": 56,
+            "type": "nvs_iterator_t"
+          }
+        ],
+        "name": "RiscExperimental::CheckedNvsFreshSources"
+      },
+      "CheckedNvsLegacySources": {
+        "bytes": 208,
+        "members": [
+          {
+            "bytes": 4,
+            "name": "ns_",
+            "offset": 0,
+            "type": "uint32_t"
+          },
+          {
+            "bytes": 4,
+            "name": "capacity_",
+            "offset": 4,
+            "type": "uint32_t"
+          },
+          {
+            "bytes": 8,
+            "name": "artifacts_",
+            "offset": 8,
+            "type": "RiscExperimental::FreshInitArtifactInspector"
+          },
+          {
+            "bytes": 16,
+            "name": "hash_",
+            "offset": 16,
+            "type": "RiscExperimental::NativeBaselineAdmission::Digest"
+          },
+          {
+            "bytes": 20,
+            "name": "hooks_",
+            "offset": 32,
+            "type": "RiscExperimental::CheckedNvsLegacySources::Hooks"
+          },
+          {
+            "bytes": 12,
+            "name": "alloc_",
+            "offset": 52,
+            "type": "RiscExperimental::NativeReplicaCore::Allocator"
+          },
+          {
+            "bytes": 4,
+            "name": "policy_",
+            "offset": 64,
+            "type": "RiscExperimental::NativeReplicaCore::DurabilityPolicy"
+          },
+          {
+            "bytes": 16,
+            "name": "owner_",
+            "offset": 68,
+            "type": "uint8_t[]"
+          },
+          {
+            "bytes": 96,
+            "name": "legacyOwner_",
+            "offset": 84,
+            "type": "char[]"
+          },
+          {
+            "bytes": 4,
+            "name": "reason_",
+            "offset": 180,
+            "type": "RiscExperimental::CheckedNvsLegacySources::Reason"
+          },
+          {
+            "bytes": 1,
+            "name": "entered_",
+            "offset": 184,
+            "type": "bool"
+          },
+          {
+            "bytes": 1,
+            "name": "retained_",
+            "offset": 185,
+            "type": "bool"
+          },
+          {
+            "bytes": 1,
+            "name": "opened_",
+            "offset": 186,
+            "type": "bool"
+          },
+          {
+            "bytes": 4,
+            "name": "handle_",
+            "offset": 188,
+            "type": "nvs_handle_t"
+          },
+          {
+            "bytes": 4,
+            "name": "iterator_",
+            "offset": 192,
+            "type": "nvs_iterator_t"
+          },
+          {
+            "bytes": 8,
+            "name": "epoch_",
+            "offset": 200,
+            "type": "uint64_t"
+          }
+        ],
+        "name": "RiscExperimental::CheckedNvsLegacySources"
+      },
+      "DurabilityPolicy": {
+        "bytes": 4,
+        "enumerators": {
+          "ExternalVolume": 0,
+          "LocalOnlyV1": 1
+        },
+        "members": [],
+        "name": "RiscExperimental::NativeReplicaCore::DurabilityPolicy"
+      }
+    },
+    "previous": {
+      "Backend": {
+        "bytes": 1416,
+        "members": [
+          {
+            "bytes": 4,
+            "name": "ns",
+            "offset": 0,
+            "type": "uint32_t"
+          },
+          {
+            "bytes": 4,
+            "name": "owner",
+            "offset": 4,
+            "type": "bool*"
+          },
+          {
+            "bytes": 40,
+            "name": "identity",
+            "offset": 8,
+            "type": "RiscAppDataMount::Identity"
+          },
+          {
+            "bytes": 232,
+            "name": "binding",
+            "offset": 48,
+            "type": "RiscExperimental::CheckedLittleFsFreshInitArtifacts::Mount"
+          },
+          {
+            "bytes": 100,
+            "name": "hash",
+            "offset": 280,
+            "type": "RiscCrypto::Sha256"
+          },
+          {
+            "bytes": 1,
+            "name": "hashing",
+            "offset": 380,
+            "type": "bool"
+          },
+          {
+            "bytes": 16,
+            "name": "incarnation",
+            "offset": 381,
+            "type": "uint8_t[]"
+          },
+          {
+            "bytes": 20,
+            "name": "hooks",
+            "offset": 400,
+            "type": "RiscStorage::AppDataFiles::Hooks"
+          },
+          {
+            "bytes": 200,
+            "name": "files",
+            "offset": 424,
+            "type": "Files"
+          },
+          {
+            "bytes": 12,
+            "name": "metadata",
+            "offset": 624,
+            "type": "Metadata"
+          },
+          {
+            "bytes": 504,
+            "name": "artifacts",
+            "offset": 640,
+            "type": "Little"
+          },
+          {
+            "bytes": 60,
+            "name": "sources",
+            "offset": 1144,
+            "type": "Sources"
+          },
+          {
+            "bytes": 208,
+            "name": "legacy",
+            "offset": 1208,
+            "type": "Legacy"
+          }
+        ],
+        "name": "RiscCpu::NativeSettingsBackend::(anonymous)::Backend"
+      },
+      "BackendState": {
+        "bytes": 2840,
+        "members": [
+          {
+            "bytes": 2832,
+            "name": "namespaces",
+            "offset": 0,
+            "type": "RiscCpu::NativeSettingsBackend::(anonymous)::Permanent<RiscCpu::NativeSettingsBackend::(anonymous namespace)::Backend>[]"
+          },
+          {
+            "bytes": 4,
+            "name": "selected",
+            "offset": 2832,
+            "type": "RiscCpu::NativeSettingsLifecycle::Admission*"
+          },
+          {
+            "bytes": 1,
+            "name": "attempted",
+            "offset": 2836,
+            "type": "bool"
+          }
+        ],
+        "name": "RiscCpu::NativeSettingsBackend::(anonymous)::State"
+      },
+      "CheckedNvsFreshSources": {
+        "bytes": 60,
+        "members": [
+          {
+            "bytes": 4,
+            "name": "ns_",
+            "offset": 0,
+            "type": "uint32_t"
+          },
+          {
+            "bytes": 8,
+            "name": "artifacts_",
+            "offset": 4,
+            "type": "RiscExperimental::FreshInitArtifactInspector"
+          },
+          {
+            "bytes": 16,
+            "name": "hooks_",
+            "offset": 12,
+            "type": "RiscExperimental::CheckedNvsFreshSources::Hooks"
+          },
+          {
+            "bytes": 4,
+            "name": "policy_",
+            "offset": 28,
+            "type": "RiscExperimental::NativeReplicaCore::DurabilityPolicy"
+          },
+          {
+            "bytes": 16,
+            "name": "owner_",
+            "offset": 32,
+            "type": "uint8_t[]"
+          },
+          {
+            "bytes": 1,
+            "name": "entered_",
+            "offset": 48,
+            "type": "bool"
+          },
+          {
+            "bytes": 1,
+            "name": "retained_",
+            "offset": 49,
+            "type": "bool"
+          },
+          {
+            "bytes": 1,
+            "name": "opened_",
+            "offset": 50,
+            "type": "bool"
+          },
+          {
+            "bytes": 4,
+            "name": "handle_",
+            "offset": 52,
+            "type": "nvs_handle_t"
+          },
+          {
+            "bytes": 4,
+            "name": "iterator_",
+            "offset": 56,
+            "type": "nvs_iterator_t"
+          }
+        ],
+        "name": "RiscExperimental::CheckedNvsFreshSources"
+      },
+      "CheckedNvsLegacySources": {
+        "bytes": 208,
+        "members": [
+          {
+            "bytes": 4,
+            "name": "ns_",
+            "offset": 0,
+            "type": "uint32_t"
+          },
+          {
+            "bytes": 4,
+            "name": "capacity_",
+            "offset": 4,
+            "type": "uint32_t"
+          },
+          {
+            "bytes": 8,
+            "name": "artifacts_",
+            "offset": 8,
+            "type": "RiscExperimental::FreshInitArtifactInspector"
+          },
+          {
+            "bytes": 16,
+            "name": "hash_",
+            "offset": 16,
+            "type": "RiscExperimental::NativeBaselineAdmission::Digest"
+          },
+          {
+            "bytes": 20,
+            "name": "hooks_",
+            "offset": 32,
+            "type": "RiscExperimental::CheckedNvsLegacySources::Hooks"
+          },
+          {
+            "bytes": 12,
+            "name": "alloc_",
+            "offset": 52,
+            "type": "RiscExperimental::NativeReplicaCore::Allocator"
+          },
+          {
+            "bytes": 4,
+            "name": "policy_",
+            "offset": 64,
+            "type": "RiscExperimental::NativeReplicaCore::DurabilityPolicy"
+          },
+          {
+            "bytes": 16,
+            "name": "owner_",
+            "offset": 68,
+            "type": "uint8_t[]"
+          },
+          {
+            "bytes": 96,
+            "name": "legacyOwner_",
+            "offset": 84,
+            "type": "char[]"
+          },
+          {
+            "bytes": 4,
+            "name": "reason_",
+            "offset": 180,
+            "type": "RiscExperimental::CheckedNvsLegacySources::Reason"
+          },
+          {
+            "bytes": 1,
+            "name": "entered_",
+            "offset": 184,
+            "type": "bool"
+          },
+          {
+            "bytes": 1,
+            "name": "retained_",
+            "offset": 185,
+            "type": "bool"
+          },
+          {
+            "bytes": 1,
+            "name": "opened_",
+            "offset": 186,
+            "type": "bool"
+          },
+          {
+            "bytes": 4,
+            "name": "handle_",
+            "offset": 188,
+            "type": "nvs_handle_t"
+          },
+          {
+            "bytes": 4,
+            "name": "iterator_",
+            "offset": 192,
+            "type": "nvs_iterator_t"
+          },
+          {
+            "bytes": 8,
+            "name": "epoch_",
+            "offset": 200,
+            "type": "uint64_t"
+          }
+        ],
+        "name": "RiscExperimental::CheckedNvsLegacySources"
+      },
+      "DurabilityPolicy": {
+        "bytes": 4,
+        "enumerators": {
+          "ExternalVolume": 0,
+          "LocalOnlyV1": 1
+        },
+        "members": [],
+        "name": "RiscExperimental::NativeReplicaCore::DurabilityPolicy"
+      }
+    }
+  }
+}

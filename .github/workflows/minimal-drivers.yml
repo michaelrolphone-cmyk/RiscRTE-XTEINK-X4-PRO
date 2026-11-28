@@ -29,6 +29,27 @@ jobs:
           repository: michaelrolphone-cmyk/RiscRTE-Drivers
           ref: 39b9be00528c404af63c8f654d1bd2b29cf73b18
           path: .shared/drivers
+      # Keep the historical profile inputs above exact. The current installed-apps
+      # lane uses the same System Apps/Runtime pair as native-paired-124.
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 6a3b3d46f5b2857eacc6e9863799dec1f466b036
+          path: .shared/installed-runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 0651a55513b0aa0dff1b6a9072303def08a97378
+          path: .shared/installed-apps
+          persist-credentials: false
+      - name: Read exact shared App Store facade fix
+        uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: d37e17de339181ef2d47751537bf130d65dffb9f
+          path: .shared/installed-facade-fix
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -73,10 +94,30 @@ jobs:
           bash .shared/runtime/test/run_staged_app_install_test.sh
           bash .shared/runtime/test/run_sd_first_key_value_test.sh
           bash .shared/runtime/test/run_removable_runtime_test.sh
-          bash .shared/apps/scripts/test_installed_apps_service.sh
-          bash .shared/apps/scripts/test_installed_apps_install.sh
-          bash .shared/apps/scripts/test_installed_catalog_client.sh
-          bash .shared/apps/scripts/test_app_store_installed.sh
+      - name: Current paired installed-apps host contracts
+        env:
+          SANITIZE: '1'
+          RUNTIME_REPO: ${{ github.workspace }}/.shared/installed-runtime
+        run: |
+          bash .shared/installed-apps/scripts/test_installed_apps_service.sh
+          bash .shared/installed-apps/scripts/test_installed_apps_install.sh
+          bash .shared/installed-apps/scripts/test_installed_catalog_client.sh
+      - name: Qualify exact App Store declaration fix on the paired fixture
+        run: |
+          set -euo pipefail
+          path=Apps/update_installed_catalog.inc
+          test "$(git -C .shared/installed-apps rev-parse HEAD)" = 0651a55513b0aa0dff1b6a9072303def08a97378
+          test "$(git -C .shared/installed-facade-fix rev-parse HEAD)" = d37e17de339181ef2d47751537bf130d65dffb9f
+          test "$(git -C .shared/installed-apps rev-parse HEAD:"$path")" = 37784306e989c91ad5eeba443e2d62972f93799b
+          test "$(git -C .shared/installed-facade-fix rev-parse HEAD:"$path")" = a031357b6daaac5bd705b5d71a00169c8e4f438d
+          fixture="$(mktemp -d)"
+          trap 'rm -rf "$fixture"' EXIT
+          git -C .shared/installed-apps archive HEAD | tar -xf - -C "$fixture"
+          test "$(git hash-object "$fixture/$path")" = 37784306e989c91ad5eeba443e2d62972f93799b
+          git -C .shared/installed-facade-fix show HEAD:"$path" > "$fixture/$path"
+          test "$(git hash-object "$fixture/$path")" = a031357b6daaac5bd705b5d71a00169c8e4f438d
+          bash "$fixture/scripts/test_app_store_installed.sh"
+          test -z "$(git -C .shared/installed-apps status --porcelain)"
       - name: Install pinned target compiler
         run: pio pkg install --global --tool 'espressif/toolchain-xtensa-esp32s3@8.4.0+2021r2-patch5'
       - name: Build and validate ordinary Xtensa providers
@@ -89,8 +130,8 @@ jobs:
       - name: Build ordinary installed-catalog provider
         run: >-
           NATIVE_APP_CC="$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc"
-          python3 .shared/apps/scripts/build_installed_apps.py
-          --runtime-repo .shared/runtime --output-dir build/installed-catalog
+          python3 .shared/installed-apps/scripts/build_installed_apps.py
+          --runtime-repo .shared/installed-runtime --output-dir build/installed-catalog
       - uses: actions/upload-artifact@v4
         with:
           name: x4-typed-drivers-${{ github.event.pull_request.head.sha || github.sha }}
