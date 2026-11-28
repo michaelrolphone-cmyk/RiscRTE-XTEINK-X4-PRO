@@ -1,0 +1,224 @@
+# Historical X4 source from PR #13
+
+[Original PR](https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/pull/13) · exact head `f600431fe98cf64e34ca19c88ee747aa4b124b6c` · source tree `f600431fe98cf64e34ca19c88ee747aa4b124b6c` · original base branch `feat/x4-sparse-sleep-client`.
+
+The actual recorded source head is f600431f, not the stale head in the original description. Current X4 already carries substantial sparse Clock code and documentation byte-for-byte. Keep its newer active test contract: separate SD prepare/commit/resume custody, four grants, and current retained-wake API; the archived earlier three-grant harness does not replace it. The historical RTC/MSPI experiment and all differing sources are retained. Current sparse Clock/native time behavior, GPIO/timer wake, Home and retained lifecycle still require exact selected target/physical proof before any product claim.
+
+These exact snapshots support review and provenance. They are not active build inputs or device instructions.
+
+- `.github/workflows/minimal-drivers.yml`: archived snapshot; `5ba701e8984c996c39869d97af34fe33510f5349`.
+- `minimal/BATTERY_BOOT_INVESTIGATION.md`: unchanged at active path; `a795c27602f34d30ef98b3e3231ea8e397f0b4c8`.
+- `minimal/BOARD_KEEPALIVE.md`: unchanged at active path; `7c21b16c962ee4f4d55e06ec2b2e0f41911f9053`.
+- `minimal/NATIVE_BOOT_COMPOSITION.md`: unchanged at active path; `6b7232666d952622ec0aac8ac614aa17a1707608`.
+- `minimal/README.md`: unchanged at active path; `bb3ecb8d210c6937495626020020a602e4116de6`.
+- `minimal/apps/SPARSE_PRODUCT_INTEGRATION.md`: unchanged at active path; `a62fe6942a95253f88f8f600c52e34a3ca1afcaa`.
+- `minimal/apps/TAGGED_ALARM_SLEEP_OWNER.md`: unchanged at active path; `d2f450db9ddb03450926455a6a4ddb7a7b798af9`.
+- `minimal/apps/USB_SD_TRANSFER.md`: unchanged at active path; `009abfdb2a35c031d6a69588b633a7a730ff13bb`.
+- `minimal/apps/catalog.json`: archived snapshot; `30cb48f6feb6da2ff923b505e6bb0ba28649312c`.
+- `minimal/apps/portable_idle_sleep.c`: archived snapshot; `f7080567b8c960c268059ebbfe32d1e340d75c6e`.
+- `minimal/apps/portable_sleep.c`: archived snapshot; `809f959bfb390cb089a7e0b647dc1b004b76a000`.
+- `minimal/apps/sources.json`: unchanged at active path; `a938d578ad6ff9e7e7f62c373aa594dbb2efc428`.
+- `minimal/apps/telemetry-sources.json`: unchanged at active path; `1997062092e4a34b972c1d81a637fc5ceb82f9b5`.
+- `minimal/apps/usb-transfer.json`: archived snapshot; `b0b734203724693e7f528848cd9b239bc47477d7`.
+- `minimal/contexts-profile.json`: unchanged at active path; `b3183496b909d10eaccad6896111d7e57e0c5456`.
+- `minimal/diagnostic-030-inputs.json`: unchanged at active path; `b1d23ef9eded0ae9f5485fdf6e8ce5262456a166`.
+- `minimal/docs/AUTOMATIC_IDLE.md`: unchanged at active path; `be0561131e81951f11f3b4c2a2b0f716c718ac40`.
+- `minimal/docs/BATTERY_STARTUP_DIAGNOSTICS.md`: unchanged at active path; `c2ee0c14770a9874d03c05b677a80dad0da75346`.
+- `minimal/docs/BLE_TELEMETRY_INTEGRATION.md`: unchanged at active path; `587ec4946935564101d5434b4ca7c172d009ff54`.
+- `minimal/docs/BOOT_LOGGING.md`: archived snapshot; `9ee89b282305b5b5e463dcd48c5490aa75e157cf`.
+- `minimal/docs/BUILD_0_1_17.md`: unchanged at active path; `a05fd73dfff537797eaa0416d24672194cd32275`.
+- `minimal/docs/BUILD_0_1_18.md`: unchanged at active path; `908fdac267935d5779a26ab103011807a5f8e8b2`.
+- `minimal/docs/BUILD_0_1_19.md`: unchanged at active path; `68f19668c334a822c108b29d781a51e698c1b7f2`.
+- `minimal/docs/BUILD_0_1_20.md`: unchanged at active path; `d552a2867b8518c287e3be978c7ec9ace108328a`.
+- `minimal/docs/BUILD_0_1_21.md`: unchanged at active path; `c8570bf3905eb086490d71856158a1f985eb8a01`.
+- `minimal/docs/BUILD_0_1_23.md`: unchanged at active path; `642a54885780c6bb2729eb5d9d35edd715ed6512`.
+- `minimal/docs/BUILD_0_1_24.md`: unchanged at active path; `1dde4f5dcf30d7afcaf0ab159eda178a5dccc005`.
+- `minimal/docs/BUILD_0_1_26.md`: unchanged at active path; `15f9967b7d0c58fed3d2f7d0c26a04d849e577a7`.
+- `minimal/docs/CONTEXTS_RF_ONLY.md`: unchanged at active path; `0e52338908e7bd81273c4a9d36b17ddef2b255ea`.
+- `minimal/docs/CONTEXTS_UPDATE_ROUTE.md`: unchanged at active path; `934e5f5a7a6fc1ab19223cfaa02b70a35fbf9b15`.
+- `minimal/docs/DIO_BOOT_DIAGNOSTIC.md`: unchanged at active path; `d4fdf35eae1777a590c86a9b26f333a43209fac2`.
+- `minimal/docs/FILES_STORAGE.md`: unchanged at active path; `311e48d01d2cc56c6266d8c1daf2e4021409127a`.
+- `minimal/docs/HID_RAW_TOUCH_SUBSCRIPTIONS.md`: unchanged at active path; `98b32aef729d640e6591201a5d8cae023053dba5`.
+- `minimal/docs/NATIVE_TIME_COHORT.md`: unchanged at active path; `fab9cdd0dacdb5e4a9d725940a372edcc81cf3e3`.
+- `minimal/docs/PANEL_TRANSFER_CADENCE.md`: unchanged at active path; `c5b1e2980b06028cb5c967d0c7574c736ff49168`.
+- `minimal/docs/REPAIR_0110.md`: unchanged at active path; `1b1f64438759ec2eb4de4f1baa5986d159a1ffea`.
+- `minimal/docs/REPAIR_0111.md`: unchanged at active path; `3c3a07aecd012980cc04a17a231ff34fb0b2cd73`.
+- `minimal/docs/REPAIR_0112.md`: unchanged at active path; `0e016c877c15c09329f206c290fe289556ebe3a9`.
+- `minimal/docs/REPAIR_0113.md`: unchanged at active path; `cb30cf521db1171e706bb35585cfa185ce1cbc99`.
+- `minimal/docs/REPAIR_0114.md`: unchanged at active path; `baa81295d20fea7eb20ed600fa195188e17380de`.
+- `minimal/docs/REPAIR_0115.md`: unchanged at active path; `31044d8432a69773f387a24f663dcd5fc5d727e9`.
+- `minimal/docs/REPAIR_0116.md`: unchanged at active path; `db033c9a83cd894c7b66a71b336c58aa2165fc77`.
+- `minimal/docs/REPAIR_019.md`: unchanged at active path; `7a5c9134ed9b41a81aff332f18c800974fa1515c`.
+- `minimal/docs/RTC_MSPI_EXPERIMENT.md`: archived snapshot; `99c4317a348606dfa3c04fd088c564a3fe285e06`.
+- `minimal/docs/UPDATES.md`: unchanged at active path; `a5c1b3c0689faed2ea75682ac41ad6d0c1dd0fcf`.
+- `minimal/docs/ble-telemetry-validation.json`: unchanged at active path; `48b7c61d1c4cd8a8364429faa8ff49656f6cc480`.
+- `minimal/docs/panel-completed-history-validation.json`: unchanged at active path; `a92e57bc8eef90a05bb074e893e4423e9250db42`.
+- `minimal/docs/panel-transfer-validation.json`: unchanged at active path; `4587c68cbe800ff5083fceda615b0b9722c40e4c`.
+- `minimal/docs/springboard-display-stall-validation.json`: unchanged at active path; `a4cc261ecb2b3b65e389f309fe7652e60f84cbcb`.
+- `minimal/docs/springboard-display-stall.md`: unchanged at active path; `9e8ccedb775cb725eec24eabfe9850c9109fd0f6`.
+- `minimal/docs/uc8279-fast-validation.json`: unchanged at active path; `4daf402d23172addf8839dd712c60056967dafbd`.
+- `minimal/docs/uc8279-maintenance-validation.json`: unchanged at active path; `e358465312b2ee2d23c5f214fe56c355a2cc8d6b`.
+- `minimal/docs/uc8279-polarity-validation.json`: unchanged at active path; `fdaf63a90d74a738094e1edc23de3359b0b2b9fd`.
+- `minimal/docs/uc8279-probe-repair.json`: unchanged at active path; `1de2302cd7ef8778fe0333372805fd150cf6a71f`.
+- `minimal/docs/uc8279-quality-validation.json`: unchanged at active path; `dda3e9067027a6975578af91ba072510737d4274`.
+- `minimal/drivers/x4pro_board_power/X4BoardKeepaliveV1.h`: unchanged at active path; `5dc4639459639c43edbd156e74dcd8d67b72e758`.
+- `minimal/drivers/x4pro_board_power/driver.c`: unchanged at active path; `79460ffeeb36d22888c12a78fdcbfa6a72ea823b`.
+- `minimal/drivers/x4pro_board_power/manifest.json`: unchanged at active path; `c5699e9306a03bcfb5e5b6169e880597bc857fc5`.
+- `minimal/drivers/x4pro_gt911/driver.c`: archived snapshot; `d8637db62928d98d025cb9c729771bed209b6b06`.
+- `minimal/drivers/x4pro_gt911/manifest.json`: archived snapshot; `5c1ef846d3405a5f12bca3b6f1a35289db471a98`.
+- `minimal/drivers/x4pro_panel/README.md`: unchanged at active path; `1865668c007256c8c77bcffc96245cd2c78dcdbf`.
+- `minimal/drivers/x4pro_panel/driver.c`: unchanged at active path; `6fa08fca96633bf8cbf87b91a06dc5a1585088ef`.
+- `minimal/drivers/x4pro_panel/manifest.json`: unchanged at active path; `a7d9b02773c25cedbbce38e85cec5db37f6742bc`.
+- `minimal/drivers/x4pro_sd/BootLog.h`: archived snapshot; `1b9d7b4f4249995b356c6947f23b521183938088`.
+- `minimal/drivers/x4pro_sd/Export.h`: archived snapshot; `d77ff1fb11ecfa15e90fab0d0874b6f84bef1eeb`.
+- `minimal/drivers/x4pro_sd/README.md`: archived snapshot; `bc0c8adc872704f51b576c5195d3ff7ef43f5d64`.
+- `minimal/drivers/x4pro_sd/driver.c`: archived snapshot; `50bbfd8d43737f488745ee5770d1a9369836eced`.
+- `minimal/drivers/x4pro_sd/manifest.json`: archived snapshot; `e5e8662e21ea9917670545dba85f0c1d757b566e`.
+- `minimal/drivers/x4pro_uc8279_fast/README.md`: archived snapshot; `6c5e69d89ab0278828e1363a80056d4a59d05790`.
+- `minimal/drivers/x4pro_uc8279_fast/driver.c`: archived snapshot; `91ce7a75fc7a85c162ebb0296890d4f4c04820b5`.
+- `minimal/drivers/x4pro_uc8279_fast/lab-source.json`: unchanged at active path; `a038e2a26b8e2bd2b82d9f56ed6d59a612e97e43`.
+- `minimal/drivers/x4pro_uc8279_fast/manifest.json`: archived snapshot; `3b06c75040bf964f5a2c5fa8ead2b15f66fe00ff`.
+- `minimal/drivers/x4pro_uc8279_fast/polarity-source.json`: unchanged at active path; `50480539bf1457834964f0b864f770549e4f9a7d`.
+- `minimal/idle-sdk.json`: unchanged at active path; `ec07b8ba199b9a208eb4e4df5251b373b0c7d68a`.
+- `minimal/interfaces/RiscDisplayOutputMetricsV1.h`: unchanged at active path; `eb8ecb355091a430417dcdc643c29e9da4a481a5`.
+- `minimal/interfaces/RiscDisplayOutputSnapshotV1.h`: unchanged at active path; `4cc8f9dc6e8be499a79b289026e1f57b8303beac`.
+- `minimal/native/X4BootRecord.h`: archived snapshot; `817a2ea03454198e8b112ece2f9c8f41b3b5dde2`.
+- `minimal/native/X4EarlyBoot.cpp`: archived snapshot; `14e46814d6462d687e2e2fc086ef779662cf292b`.
+- `minimal/native/X4RtcBeforeMspi.c`: archived snapshot; `9cba61f24dcfbe943142b2fd3422225dade5bd15`.
+- `minimal/native/build.py`: archived snapshot; `a7e6edd715fc08e459f6bce6cc573594610bd7d6`.
+- `minimal/native/flash_profile.py`: unchanged at active path; `25fd8442a3ab159c763430f9cd67ad7b7ddc28bb`.
+- `minimal/performance-sdk.json`: unchanged at active path; `5599f7200ed13e6e8308b52b9e2492aca9f95e14`.
+- `minimal/product.json`: archived snapshot; `b7ad896f00e4ec8e9c6a8b5e72eba3ad3693b522`.
+- `minimal/scripts/build_contexts_update_route.py`: unchanged at active path; `b5ad605f852cfb9464fdeaab7c6e75157772c9e0`.
+- `minimal/scripts/build_drivers.py`: archived snapshot; `2594501744ff802c2e5f72bb3badf48bca4df0a9`.
+- `minimal/scripts/build_full_trace_usb.py`: archived snapshot; `0a19e927142cae112b93f7bbd3730441a1a91da8`.
+- `minimal/scripts/build_recovered_diagnostic.py`: unchanged at active path; `1fb59b574b65a4655b89397a6d017ae27a99943e`.
+- `minimal/scripts/build_telemetry_providers.py`: unchanged at active path; `d215f8a4ff8e8fd0f372a9821cd102e5302dfc26`.
+- `minimal/scripts/build_test_bundle.py`: archived snapshot; `3601f73762db8d7e4aa556882c4b3777931d9bc9`.
+- `minimal/scripts/contexts_cohort.py`: unchanged at active path; `632ee6c4e90ed83e5b8e41cb33a1396b34a96fff`.
+- `minimal/scripts/create_provisioning_profile.py`: unchanged at active path; `d3eee889ccf7756d7b0529d52c41260054fe0265`.
+- `minimal/scripts/file_browser_admission.py`: unchanged at active path; `9dbd4c51f06237f5d8ac210d5c9ffc9fa2a7f78f`.
+- `minimal/scripts/generate_profile.py`: unchanged at active path; `3c7f1a285d82243e9e54e5a4fb9b6eb752b0bc50`.
+- `minimal/scripts/idle_cohort.py`: unchanged at active path; `3e59ee2da4e5c607284edf23080c4cb59db66532`.
+- `minimal/scripts/native_time_cohort.py`: unchanged at active path; `b33d2178061d33582e44fb47be5697b1a4d40a09`.
+- `minimal/scripts/prepare_native_runtime.py`: archived snapshot; `53a942fd7922b682d49fbbf835594a6ba3590f50`.
+- `minimal/scripts/prepare_sdk.py`: archived snapshot; `3b9e1214006adc461199bcfec1e05213b0b28ab2`.
+- `minimal/scripts/prove_rtc_mspi_startup.py`: archived snapshot; `7987f39c18f72423a559872cc154b59c7a3a98c3`.
+- `minimal/scripts/provision_seed_extension.py`: unchanged at active path; `29a0f318afdf2284956fe7a256b313da75604446`.
+- `minimal/scripts/record_native_control_app.py`: unchanged at active path; `c357d8bc68a6e0c5ae672f37a1fea85f41a7508c`.
+- `minimal/scripts/recover_bootlog.py`: archived snapshot; `11a7ebc6a44440a04fca1432bf0233a60f991496`.
+- `minimal/scripts/stage_clock_admission.py`: unchanged at active path; `e7d297cddd160de8600dcc3a011347b404087781`.
+- `minimal/scripts/telemetry_cohort.py`: unchanged at active path; `aa1751b1eecd615085bf694589057ff0f5b13d00`.
+- `minimal/scripts/update_artifacts.py`: unchanged at active path; `f2384a1ac52b7fb8d93000171b1efb85eea01f6e`.
+- `minimal/scripts/usb_transfer_app.py`: archived snapshot; `880460b59e7597fd8c86361d05ea9b59823f5342`.
+- `minimal/scripts/verify_telemetry_artifacts.py`: unchanged at active path; `b60c5bdb72d2b0622ee747191f188d9da7329897`.
+- `minimal/source-publication.json`: archived snapshot; `bcea40dea1aec8335c14d4cb357be71befd5af80`.
+- `minimal/sources.lock.json`: archived snapshot; `37bb585f2475897bae8630a606733474e9f90358`.
+- `minimal/test/app_bundle_grants_test.py`: unchanged at active path; `b9aa58adc456e5a8a12cb72224f9d2aaa62a1805`.
+- `minimal/test/board_keepalive_cpu_test.cpp`: archived snapshot; `2ba141de6a277b83237934e12887cd3c08d950c1`.
+- `minimal/test/board_power_test.c`: unchanged at active path; `f536ed1e8e3979d6e1864b41d4815ec0dd7b2cef`.
+- `minimal/test/boot_logging_profile_test.py`: unchanged at active path; `bb3bc7c72e65c3f7a810517fb693d297d74fbb6a`.
+- `minimal/test/bootlog/latency_test.cpp`: unchanged at active path; `bf97a080679370135cd9d5019df6974d5d5759d1`.
+- `minimal/test/bootlog/logger_test.cpp`: archived snapshot; `001c18cdd90c525fea25b1db41ef13fc929c59a2`.
+- `minimal/test/bootlog/make_stubs.py`: unchanged at active path; `731cc918bc14a0bc90c8c0b1db02f33d37326082`.
+- `minimal/test/bootlog/stubs/X4NativeBuildIdentity.h`: unchanged at active path; `0b476e23da371133e89a4704da72a57670ad31f3`.
+- `minimal/test/bootlog/stubs/driver/gpio.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/driver/rtc_io.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/esp_attr.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/esp_heap_caps.h`: archived snapshot; `8a1d28232180efaf166f8687a72a48315b21dc7d`.
+- `minimal/test/bootlog/stubs/esp_sleep.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/esp_system.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/esp_timer.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/mock.h`: unchanged at active path; `e80f1f5dd5f590de0986f5f55a39dc60e761de23`.
+- `minimal/test/bootlog/stubs/nvs.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/nvs_flash.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/rom/rtc.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/soc/gpio_reg.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/soc/rtc_cntl_reg.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/stubs/soc/soc.h`: unchanged at active path; `6143d8286d1bac1a708475e47ff1e977ec234e01`.
+- `minimal/test/bootlog/test_recovery.py`: unchanged at active path; `d887337c1a21f34dfe1bd68c27cc6d25f1f2ccdb`.
+- `minimal/test/contexts_cohort_test.py`: unchanged at active path; `cfa67b008ee282e5534f0e6abc62c6f44ba45e55`.
+- `minimal/test/contexts_update_route_test.py`: unchanged at active path; `3ecabbf308f9dfba2e21e387a717f8c80ca67085`.
+- `minimal/test/diagnostic_source_fixture.h`: unchanged at active path; `45060632ebbd19895b3cb496670542cb8d01ce9f`.
+- `minimal/test/early_native_boot_test.cpp`: archived snapshot; `30dae9f84cb99e43656f15659c32cbe5e7f3721b`.
+- `minimal/test/early_native_fake/driver/gpio.h`: archived snapshot; `564a53745d92f8212c17e0110a4c73332a9881f3`.
+- `minimal/test/early_native_fake/driver/rtc_io.h`: unchanged at active path; `d3fabec790419c12d59b91befac6115082567481`.
+- `minimal/test/file_browser_admission_test.py`: unchanged at active path; `321dd819bd9ba3a3270e4d94110c60e5572d43c5`.
+- `minimal/test/gt911_test.c`: archived snapshot; `01a2555416c1363a667ced7eb6f0393b5bdf12db`.
+- `minimal/test/hid_gt911_backend.c`: archived snapshot; `57f240c7159a0c442b435ba434733648309de67b`.
+- `minimal/test/idle_alarm_sleep_test.c`: archived snapshot; `112bcc13b335a312b1c24005476326a39aa4cb97`.
+- `minimal/test/idle_cohort_test.py`: unchanged at active path; `0002a172ea0f5521e8827ef9ed9785a6d142110c`.
+- `minimal/test/idle_grant_app.c`: unchanged at active path; `9c7c9a2cd78a1cc28afef960041b1c5cc4e7c7de`.
+- `minimal/test/idle_grant_provider.c`: unchanged at active path; `2e1a1f97df84721132b7cb2203ed54d776a5fab6`.
+- `minimal/test/idle_grant_runtime.cpp`: unchanged at active path; `e2555d92512cc80a0560834347cd96176489638d`.
+- `minimal/test/idle_panel_policy.inc`: archived snapshot; `e7718dabe9c6d68e924d44ed0dbf1a95004768f9`.
+- `minimal/test/idle_policy_grants_test.py`: unchanged at active path; `be3081fd3236a706b9ecb2c2efdfc96f71373439`.
+- `minimal/test/native_bundle_composition_test.py`: archived snapshot; `26509edba3a4e461878b5a38cdcb75a6c48bbd63`.
+- `minimal/test/native_composition_test.py`: archived snapshot; `1c8c427269a24601093346192821099f8c2b1db3`.
+- `minimal/test/native_flash_profile_test.py`: unchanged at active path; `0f98f270b546b9edc8ff889ff80959b014c7d418`.
+- `minimal/test/native_gpio_readback.cpp`: archived snapshot; `2bc9864dc91ee5d8b8faced307493867a0939add`.
+- `minimal/test/native_time_cohort_test.py`: unchanged at active path; `e5200aa4a4c3069adab34f209a538fc36460864f`.
+- `minimal/test/native_xtensa_calls_test.py`: unchanged at active path; `bcd841641aa07ff70b75895503c50bccc40c8328`.
+- `minimal/test/panel_cadence/adapter_bridge.c`: archived snapshot; `216630f6d5016048db1f9a786623557aa1e67b6c`.
+- `minimal/test/panel_cadence/modules.c`: unchanged at active path; `ecd11e7fbdbb1462d0b11629e888ad56078cf541`.
+- `minimal/test/panel_cadence/panel_model.c`: unchanged at active path; `edeeba7d360ab4eb4ec1baa99ebae8181cc36d8f`.
+- `minimal/test/panel_cadence/runtime_bridge.cpp`: archived snapshot; `5cdd0f000930aa050fd57f949e5ba835b0f2289a`.
+- `minimal/test/panel_test.c`: unchanged at active path; `149e5c23f4adf6ef33f0190bcf7581435afc1113`.
+- `minimal/test/prepare_sdk_test.py`: archived snapshot; `7afb5c583d035a57da9b89c31da01c52077637d6`.
+- `minimal/test/profile_materialize.cpp`: unchanged at active path; `828449340c0b3e4df8e991371c648ddd7879e91a`.
+- `minimal/test/provision_seed_extension_target_test.py`: unchanged at active path; `5da6458d8a4e8091c93f0ec7c426543a0486881b`.
+- `minimal/test/provision_seed_extension_test.py`: unchanged at active path; `a866136255c0eb86c5707bf2141ac80b9559803e`.
+- `minimal/test/provisioning_profile_test.py`: archived snapshot; `2112400bde34d63d53d1b2f0208563006db55ed2`.
+- `minimal/test/rtc_mspi/idf447-clk-source.c`: archived snapshot; `59fad2bfba109c11a7b2ec3102858d781c8c8fb7`.
+- `minimal/test/rtc_mspi/test_order.py`: archived snapshot; `82f23e06bb9fc0d019f6160c2db0524259b73730`.
+- `minimal/test/run_board_keepalive_cpu_test.sh`: unchanged at active path; `75761d70db5ccebf2557db6c1b5248739910a3d7`.
+- `minimal/test/run_board_power_test.sh`: unchanged at active path; `a1fbd208e507ca6cbdacf6bfa8aad123c250fa73`.
+- `minimal/test/run_bootlog_latency_test.sh`: unchanged at active path; `ad43ba05ebbfd6e169b344353be7bea61aef099b`.
+- `minimal/test/run_bootlog_test.sh`: unchanged at active path; `18e4107d41d5eed70fc62f605ded568c15250a31`.
+- `minimal/test/run_early_native_boot_test.sh`: unchanged at active path; `585feba0e3e0fad0329784520fb770ded9292c07`.
+- `minimal/test/run_frontlight_cpu_port_test.sh`: archived snapshot; `4ced2c649314ff0d5545bb06fefdfe25ad7d3641`.
+- `minimal/test/run_gt911_test.sh`: archived snapshot; `2748b1fb7310be365eb05e3619511c1a92aba834`.
+- `minimal/test/run_hid_gt911_test.py`: archived snapshot; `44557f8771d7611de2eea9c6844b47a266445cca`.
+- `minimal/test/run_idle_alarm_sleep_test.py`: archived snapshot; `0026c481c31abc72b1d45d1f004da780bcc03dc6`.
+- `minimal/test/run_idle_grant_runtime_test.py`: unchanged at active path; `ca6b3edf1d21b5954654ec9ca36c69339bfc7d80`.
+- `minimal/test/run_idle_panel_policy_test.py`: archived snapshot; `45684b60f6ff27d0516e13892e41ab6a8836452b`.
+- `minimal/test/run_native_gpio_readback_test.sh`: unchanged at active path; `9d7a7769e54c75e896935b1b6717ee22e06d2525`.
+- `minimal/test/run_panel_cadence_test.py`: unchanged at active path; `2a1166ce5b649d284432be0f3b61c3778ab2b542`.
+- `minimal/test/run_panel_target_test.sh`: unchanged at active path; `08c93fccd2b0b75a32a294236e43c7711e374be3`.
+- `minimal/test/run_panel_test.sh`: unchanged at active path; `56bfb5fa697ebba27727e461b6a530e40169ff1f`.
+- `minimal/test/run_pinned_early_boot_test.py`: archived snapshot; `181138de46e47c643c9e0e550b5e58155fe319c3`.
+- `minimal/test/run_profile_test.sh`: unchanged at active path; `b2e6a536e3d0fe881245359f2bcb036e22368481`.
+- `minimal/test/run_sd_target_test.sh`: archived snapshot; `d4e3e57f12f1473955607f0e40be36f92cae125e`.
+- `minimal/test/run_sd_test.sh`: archived snapshot; `3530b3d4bb25ab7bfbc834538dcfaa25f31429ae`.
+- `minimal/test/run_sparse_desk_clock_sleep_test.sh`: archived snapshot; `df307fefc07f10de0226c92076d67639e5249101`.
+- `minimal/test/run_springboard_display_test.py`: unchanged at active path; `17b56ad98e3ad93c6fe9e8dd6c3531f3656167e8`.
+- `minimal/test/run_tagged_alarm_sleep_owner_test.sh`: unchanged at active path; `b8dd3b063c9d9b2bc7c269cb35f943a5efda633f`.
+- `minimal/test/run_telemetry_runtime.py`: unchanged at active path; `5eca854ff888d96a4b7f5662ceb7c605b657e27e`.
+- `minimal/test/run_uc8279_fast_cadence_test.py`: archived snapshot; `ece7899ae36a706a48d0c06afe8aef9fce891543`.
+- `minimal/test/run_uc8279_fast_target_test.sh`: unchanged at active path; `df47020e626beece7e9923a3e698855cd1e9963c`.
+- `minimal/test/run_uc8279_fast_test.sh`: archived snapshot; `17d4dc8632025f035c6c32ecf2621bf59a670cee`.
+- `minimal/test/sd_export_test.inc`: archived snapshot; `3942bd46d5b34f278a211269b84329bbbf255a8a`.
+- `minimal/test/sd_test.c`: archived snapshot; `92597f5aad76e02833210c0b72ce4aa086ff2ba8`.
+- `minimal/test/sparse_app_grants_test.py`: unchanged at active path; `7cf1efab63d6819cc3337f22a8f685b3ff147fb8`.
+- `minimal/test/sparse_clock_profile_test.py`: unchanged at active path; `bd1503c89800e0b4e3d031a052b6651efb0bddfa`.
+- `minimal/test/sparse_desk_clock_sleep_test.c`: archived snapshot; `40e6a96d726966bd24eed91fcaba5c1acb89667b`.
+- `minimal/test/springboard_display/adapter_bridge.c`: unchanged at active path; `d443b2c27364a16e8cfcd48d04509b7cb5280a3f`.
+- `minimal/test/springboard_display/modules.c`: unchanged at active path; `130afc006b844ec4c99a29fda813f06752d371cd`.
+- `minimal/test/springboard_display/panel_model.c`: unchanged at active path; `e2bcd52e715c72c79cbdf8fe7741a42bb7fb618e`.
+- `minimal/test/springboard_display/runtime_bridge.cpp`: unchanged at active path; `3d6c4ff294c736ea0bbc50d0b1097f28d7f5e740`.
+- `minimal/test/tagged_alarm_sleep_owner_test.c`: unchanged at active path; `e3a5606602afecd350a4890dbc0fa82955b8f4f2`.
+- `minimal/test/telemetry/app.c`: unchanged at active path; `2119a4adb73ce0a0173c3050bd04e1bd8bc1aef5`.
+- `minimal/test/telemetry/provider.c`: unchanged at active path; `52934107656c17df8582dcd6271a33a2b296d7f8`.
+- `minimal/test/telemetry/runtime.cpp`: unchanged at active path; `d95b386cf42f12376237015ef8dc1aef42fbc93d`.
+- `minimal/test/telemetry_cohort_test.py`: unchanged at active path; `04dd67d43ba652d672abd70e90edac8e9563ae1b`.
+- `minimal/test/test_tagged_alarm_sleep_target.py`: unchanged at active path; `352cc7ff05da34b0a5d75ff98211338b9c7386bc`.
+- `minimal/test/test_usb_transfer_app.py`: archived snapshot; `39962e25c2a0ec8f9ce1ccbe66964eb270cc80bf`.
+- `minimal/test/uc8279_fast_cadence/adapter_bridge.c`: unchanged at active path; `14af50834caf01bdfd86962e5a952826c0a5c55f`.
+- `minimal/test/uc8279_fast_cadence/modules.c`: unchanged at active path; `b82ca72ffbc52a15b32475e4aa711aeb7c99b22d`.
+- `minimal/test/uc8279_fast_cadence/panel_model.c`: archived snapshot; `4d75665e51d42014b8024ae5ec6b53f098f7260b`.
+- `minimal/test/uc8279_fast_cadence/runtime_bridge.cpp`: unchanged at active path; `48367d6111baef8f7ac84ba9bdec7ab707c99e64`.
+- `minimal/test/uc8279_fast_profile_test.py`: archived snapshot; `30677783a2eb988766779847b0b68410237e96ea`.
+- `minimal/test/uc8279_fast_test.c`: archived snapshot; `c3e54e2331346ce6c2c5cf47ec3a65787cf48bb2`.
+- `minimal/test/update_artifacts_test.py`: unchanged at active path; `1a708e998705d70bbd94a9955b74c9692b1e066d`.
+- `minimal/test/verify_early_boot_target.py`: unchanged at active path; `ed10265d431eb2914b190fb02940936132af84ec`.
+- `test/desk_clock/tagged_alarm_sleep_owner_validation.json`: unchanged at active path; `e54500b94664d0bf8c04339187dd6da6a9dbe773`.
