@@ -1,0 +1,14 @@
+--- a/hw/misc/cw2017.c
++++ b/hw/misc/cw2017.c
+@@ -109,6 +109,11 @@
+ 
+     /* Battery-backed: power-up state only, an SoC reset leaves it alone */
+     s->regs[CW2017_MODE] = CW2017_MODE_POR;
++    /* Optional initialized gauge fixture for read-only consumers. */
++    object_property_add_uint8_ptr(obj, "mode", &s->regs[CW2017_MODE],
++                                  OBJ_PROP_FLAG_READWRITE);
++    object_property_add_uint8_ptr(obj, "soc-alert", &s->regs[CW2017_SOC_ALERT],
++                                  OBJ_PROP_FLAG_READWRITE);
+     s->soc = 80;
+     s->vcell_mv = 3950;
+     object_property_add_uint8_ptr(obj, "soc", &s->soc, OBJ_PROP_FLAG_READWRITE);
