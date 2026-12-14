@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "origin": "Existing Apple silicon bench features directory, recovered 2026-12-14 UTC",
+  "base_product_commit": "a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d",
+  "files": {
+    "test_runner.py": "6dc142e6a09ec256898cef062d32dc763e260221a50240f82f87ba4ace999fbc",
+    "runner.py": "e43f257dfa3e503f502f2066abbe699bf71c21e9d3e8c99629fc2dda73c993c5",
+    "fixture.py": "a5147bfdef790a718539dd8be44e0605311f643c7a3f201dddad0760f5a18efb",
+    "flows.py": "d1114ad1c101139a90fcb0cd331f67f2c1243be8c21924ef52bb03c5eab49f4a"
+  },
+  "historical_results_are_not_current_execution": true
+}

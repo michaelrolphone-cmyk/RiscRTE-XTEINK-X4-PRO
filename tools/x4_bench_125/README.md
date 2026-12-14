@@ -31,6 +31,8 @@ See tools/x4_bench_124/emulator/README.md for engine prerequisites and limitatio
 bash tools/x4_bench_124/emulator/setup-mac.sh /path/to/extracted-124
 bench="$HOME/Developer/RiscRTE-X4-UI"
 cp tools/x4_bench_125/{run-ui-125,test_125.py,verify_125.py} "$bench/"
+cp tools/x4_bench_124/emulator/x4_ui.py "$bench/"
+cp -R tools/x4_bench_125/features "$bench/"
 cp "$bench/input/verify_x4.py" "$bench/"
 cd "$bench"
 ./run-ui-125 --calibrated --kit /path/to/extracted-125
@@ -43,3 +45,21 @@ Home. Use --case files, --case settings or --case store to isolate a transition.
 Omit --calibrated for fast PSRAM. Each run writes its own runs/125-* directory.
 The emulated gauge starts configured. Physical power, sleep, wireless, USB,
 touch calibration, card compatibility and panel behavior require board tests.
+
+## Application and OS feature regressions
+
+The same entry point now also selects the recovered and extended feature suite.
+It contains 75 scenarios for the 28 application IDs in the verified pair. This
+is a coverage plan, not a claim that all scenarios or all product features pass.
+
+```sh
+./run-ui-125 --suite features --list
+./run-ui-125 --suite features --jobs 3 --kit /path/to/extracted-125
+./run-ui-125 --case arithmetic --case error-clear --kit /path/to/extracted-125
+./run-ui-125 --app settings --calibrated --kit /path/to/extracted-125
+```
+
+See [the feature-suite guide](features/README.md) for the complete catalog,
+assertion design, running from a checkout, evidence interpretation and remaining
+hardware or unimplemented checks. `features/coverage.json` is the machine-readable
+inventory; the generated `summary.json` records what actually ran.

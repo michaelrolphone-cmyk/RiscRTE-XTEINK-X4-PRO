@@ -1,0 +1,905 @@
+{
+  "schema_version": 1,
+  "purpose": "Feature-level coverage inventory. This file records implemented assertions and remaining scope, not pass/fail results.",
+  "baseline": {
+    "product_commit": "a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d",
+    "original_test_cases": [
+      "switch",
+      "store",
+      "files",
+      "settings"
+    ],
+    "original_scope": "app entry/exit, switching order, startup settlement, broad rendered changes and Home-dock restoration; not complete feature behavior",
+    "recovered_suite": "Existing Mac features directory recorded in recovered-work.json: 71 scenarios for 28 catalogued application IDs before these extensions.",
+    "expected_pair": {
+      "apps": 28,
+      "drivers": 33,
+      "resident_including_host": 25,
+      "legacy": 3,
+      "store_apps": 18,
+      "sd_payload_files": 78
+    },
+    "inventory_authority": "verify_125.verify(kit) reads boot.json and checks ELF launch roles plus preserved paired payloads; old 19/24-entry source catalogues are not authoritative."
+  },
+  "sources": {
+    "product": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO",
+      "commit": "a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d",
+      "paths": [
+        "tools/x4_bench_125/test_125.py",
+        "tools/x4_bench_125/verify_125.py",
+        "docs/native-paired-125/source-inputs.json",
+        "docs/native-paired-124/payload-contract.json"
+      ]
+    },
+    "system_apps": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+      "commit": "a9867806f05cda807d8ff1b7266b21bfc437cf9f",
+      "paths": [
+        "Apps/springboard_scroll.inc",
+        "lib/PortableApps/src/resident_shell.inc",
+        "lib/PortableApps/src/settings_paper.inc",
+        "lib/PortableApps/src/settings_availability.inc",
+        "lib/PortableApps/src/settings.inc",
+        "Apps/usb_sd_transfer.c",
+        "Apps/wifi_settings_portable.inc",
+        "Services/scene_host/keyboard_paper.inc",
+        "Services/scene_host/components.inc"
+      ]
+    },
+    "utilities": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+      "commit": "e80172353fcb9e6519ca9d9b2a4d43c69c1bc91d",
+      "paths": [
+        "Apps/utility_paper.h",
+        "Apps/calculator_core.h",
+        "Apps/calculator_paper.inc",
+        "Apps/stopwatch.c",
+        "Apps/stopwatch_paper.inc",
+        "Apps/alarm_app_shared.h",
+        "Apps/alarm_nova.inc",
+        "Apps/alarms_paper.inc",
+        "Apps/countdown_paper.inc"
+      ]
+    },
+    "productivity_reference": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Productivity",
+      "commit": "8f04e1bcb26c801e63ca57bf4bd95428c693d514",
+      "paths": [
+        "Apps/timecard_paper.inc",
+        "Apps/timecard.c",
+        "Apps/ListsScene.c",
+        "Apps/lists_scene.c"
+      ],
+      "limitation": "Reader input pin is evidenced by product minimal/reader-files-101-inputs.json. These reference controls do not establish that every preserved Timecard or Lists binary was built from this commit; compare live screenshots and verified paired ELF identity."
+    }
+  },
+  "interpretation": {
+    "case_count": 75,
+    "catalogue_membership_is_not_feature_completeness": true,
+    "assertions_are_not_execution_results": true,
+    "execution_result_source": "runs/<run>/summary.json and per-case result.json with provenance, logs, CLI receipt, checkpoints and screenshots",
+    "execution_classes": [
+      "actual_unmodified_pair",
+      "actual_diagnostic_fixture",
+      "replay_of_exact_recorded_script",
+      "unexecuted",
+      "hardware_only"
+    ],
+    "blocked_apps": [
+      "points_in_time",
+      "contexts",
+      "lists",
+      "ble_scanner",
+      "timecard",
+      "waterfall"
+    ],
+    "diagnostic_policy": "Six nested-path app tests must remain explicitly diagnostic. The private fixture changes boot.json paths and stages duplicate byte-identical ELFs; it does not demonstrate that the original 0.1.125 pair launches these apps.",
+    "legacy_policy": "gameboy, hollow_trail and model_viewer deliberately return from the resident host before legacy invocation. Require actual matching ELF entry, successful app completion/unload and subsequent Home rendering; do not require a foreground resident lifecycle for legacy apps.",
+    "persistence_policy": "Every scenario begins with a fresh paired factory and SD. Reopen assertions within one scenario only prove same-VM persistence. No cold-boot durability claim follows from a fresh scenario.",
+    "reference_policy": "0.1.125 rebuilds firmware and Files while retaining the preceding paired SD payload. Pinned source identifies expected controls, but preserved binary identity and actual runtime output remain the execution authority.",
+    "limitations": [
+      "No blanket all-features claim is supported by covering all 28 app identifiers.",
+      "Offline/unavailable UI tests do not validate real networking, Bluetooth, USB host transfers or RF acquisition.",
+      "Pixel changes without semantic assertions prove rendered response only; such checks are explicitly described per application.",
+      "Historical Mac results are evidence of earlier scripts and are not current executions after flow changes.",
+      "A failed assertion, retained invocation, frozen display or missing app entry remains failure; expected missing hardware is not converted into successful hardware coverage."
+    ]
+  },
+  "applications": [
+    {
+      "id": "paper_clock",
+      "label": "Home / Paper Clock",
+      "lifecycle": "host",
+      "case_ids": [
+        "clock",
+        "quiet",
+        "light",
+        "radios",
+        "quick-swipe",
+        "quick-usb"
+      ],
+      "intended_checks": [
+        "navigation and quick controls",
+        "DND round trip",
+        "frontlight slider/toggle rendering",
+        "radio/context preference actions",
+        "quick-panel dismissal",
+        "USB entry"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "clock-face behavior across every face",
+        "preference persistence across cold boot",
+        "physical sleep/wake and panel transitions"
+      ]
+    },
+    {
+      "id": "springboard",
+      "label": "Applications",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "pages"
+      ],
+      "intended_checks": [
+        "page navigation, terminal page clamp and key focus round trip"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "all installed icons/labels individually",
+        "catalogue reordering",
+        "removed/new SD discovery",
+        "invalid gesture and launch authorization edges"
+      ]
+    },
+    {
+      "id": "file_browser",
+      "label": "Files",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "folders",
+        "search",
+        "file-options",
+        "volumes"
+      ],
+      "intended_checks": [
+        "folder entry/scroll",
+        "options",
+        "hidden visibility toggle",
+        "search editor cancellation",
+        "selected-item menu",
+        "volume menu"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "search results and no-result semantics",
+        "file create/copy/rename/delete",
+        "content opening",
+        "sorting",
+        "storage fault and interrupted-write recovery"
+      ]
+    },
+    {
+      "id": "app_store",
+      "label": "App Store",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "catalog",
+        "check-store",
+        "installed-scroll"
+      ],
+      "intended_checks": [
+        "installed catalogue selection and detail navigation",
+        "list navigation",
+        "offline check/retry rendering"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "install/update/remove state changes",
+        "signature and integrity rejection",
+        "rollback",
+        "network download and interrupted-install recovery"
+      ]
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "set-time",
+        "time-zone",
+        "rtc",
+        "hardware-key",
+        "about",
+        "face",
+        "flip",
+        "language",
+        "desk",
+        "sleep",
+        "storage",
+        "format-discard",
+        "format-save",
+        "format-cancel",
+        "sleep-cancel"
+      ],
+      "intended_checks": [
+        "editor and read-only page navigation",
+        "explicit nested cancel/discard",
+        "time-format changed-selection, keep/discard and reopen",
+        "explicit save and reopen",
+        "sleep-timer edit cancelled then original value restored"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "date/time save",
+        "DST gap/fold handling",
+        "timezone selection/save",
+        "RTC basis conversion",
+        "all clock faces",
+        "rotation/language/orientation save",
+        "settings storage unavailable/reload",
+        "cold-boot persistence"
+      ]
+    },
+    {
+      "id": "battery",
+      "label": "Battery",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "gauge",
+        "broadcast"
+      ],
+      "intended_checks": [
+        "refresh/detail navigation",
+        "capability-dependent broadcast availability"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "real discharge/charging curve",
+        "low-battery transitions",
+        "gauge faults",
+        "Bluetooth broadcast received by a peer"
+      ]
+    },
+    {
+      "id": "alarms",
+      "label": "Alarms",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "alarms"
+      ],
+      "intended_checks": [
+        "time editor increment/decrement",
+        "choose a future hour",
+        "arm-once status and cancel"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "alert expiry/dismiss lifecycle",
+        "next-day rollover",
+        "RTC/timezone changes",
+        "save conflicts",
+        "reload persistence",
+        "audible output if supported"
+      ]
+    },
+    {
+      "id": "wifi_settings",
+      "label": "Wi-Fi Settings",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "wireless",
+        "ssid",
+        "wifi-security",
+        "wifi-password",
+        "wifi-invalid",
+        "wifi-profiles"
+      ],
+      "intended_checks": [
+        "scan/offline state",
+        "SSID/password editor cancellation without values",
+        "security toggle",
+        "empty-SSID rejection",
+        "disconnect",
+        "profile list navigation"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "successful authentication",
+        "scan ordering",
+        "hidden SSID",
+        "credential save/forget and persistence",
+        "cancellation during network I/O",
+        "actual association and DHCP"
+      ]
+    },
+    {
+      "id": "ota_update",
+      "label": "Firmware Update",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "firmware"
+      ],
+      "intended_checks": [
+        "offline check/retry rendering"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "verified update download, install and reboot",
+        "rollback",
+        "version policy",
+        "power-loss recovery"
+      ]
+    },
+    {
+      "id": "usb_sd_transfer",
+      "label": "USB SD Transfer",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "usb"
+      ],
+      "intended_checks": [
+        "Start",
+        "explicit Stop receipt",
+        "released ownership before Home"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "actual host enumeration",
+        "SCSI read/write",
+        "safely eject vs disconnect",
+        "in-flight writes",
+        "host suspend/resume",
+        "cable removal and SD remount correctness"
+      ]
+    },
+    {
+      "id": "ble_buttons",
+      "label": "Bluetooth Buttons",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "buttons",
+        "ble-buttons-settings"
+      ],
+      "intended_checks": [
+        "button page/copy/paste actions in unavailable mode",
+        "reconnect",
+        "pairing settings entry"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "HID reports delivered to paired peer",
+        "bonding, reconnection, modifier keys and disconnect cleanup"
+      ]
+    },
+    {
+      "id": "ble_touchpad",
+      "label": "Bluetooth Touchpad",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "pad",
+        "ble-touchpad-settings"
+      ],
+      "intended_checks": [
+        "click/gesture in disconnected mode",
+        "reconnect",
+        "pairing settings entry"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "relative pointer report correctness",
+        "button/drag gestures delivered to paired peer",
+        "bond/reconnect persistence"
+      ]
+    },
+    {
+      "id": "ble_scanner",
+      "label": "Bluetooth Scanner",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "scanner"
+      ],
+      "intended_checks": [
+        "all/sensors filter round trip",
+        "scan command/state rendering"
+      ],
+      "paired_reachability": "blocked_nested_image_path; diagnostic fixture is separate",
+      "unimplemented_checks": [
+        "real advertising data parse",
+        "deduplication",
+        "RSSI",
+        "device details",
+        "extended adverts and connection lifecycle"
+      ]
+    },
+    {
+      "id": "calculator",
+      "label": "Calculator",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "arithmetic",
+        "keys",
+        "error-clear"
+      ],
+      "intended_checks": [
+        "exact multiply/add/subtract/divide results",
+        "negate/delete/clear",
+        "decimal and duplicate-decimal handling",
+        "divide-by-zero",
+        "digit recovery with subsequent correct arithmetic",
+        "clear recovery",
+        "nested Tools Back"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "overflow and digit limits",
+        "all operator chaining/rounding combinations",
+        "negative zero",
+        "orientation/accessibility input variants"
+      ]
+    },
+    {
+      "id": "contexts",
+      "label": "Contexts",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "context-rules",
+        "context-library",
+        "context-activity",
+        "context-sources",
+        "auto-switch"
+      ],
+      "intended_checks": [
+        "rules/library/activity/source pages",
+        "auto-switch preference toggle"
+      ],
+      "paired_reachability": "blocked_nested_image_path; diagnostic fixture is separate",
+      "unimplemented_checks": [
+        "rule create/edit/delete",
+        "synthetic signal classification",
+        "persisted auto-switch decisions",
+        "live RF/audio source input"
+      ]
+    },
+    {
+      "id": "countdown",
+      "label": "Countdown",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "countdown",
+        "countdown-zero"
+      ],
+      "intended_checks": [
+        "duration minute edit round trip",
+        "start-running state",
+        "cancel",
+        "reject explicitly zero duration"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "timer completes with alert then dismiss",
+        "running decrement accuracy",
+        "restore after exit/reboot",
+        "clock correction",
+        "atomic save and recovery"
+      ]
+    },
+    {
+      "id": "daily-digest",
+      "label": "Daily Paper",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "news"
+      ],
+      "intended_checks": [
+        "offline error, retry and close"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "successful feed fetch, pagination, cached/offline content and update behavior"
+      ]
+    },
+    {
+      "id": "ebook-reader",
+      "label": "Reader",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "reader"
+      ],
+      "intended_checks": [
+        "library selection and options entry"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "fixture book open",
+        "page/chapters",
+        "font changes",
+        "bookmark/progress persistence",
+        "unsupported/corrupt books"
+      ]
+    },
+    {
+      "id": "gameboy",
+      "label": "Game Boy",
+      "lifecycle": "legacy",
+      "case_ids": [
+        "game",
+        "rotate"
+      ],
+      "intended_checks": [
+        "control input region",
+        "save/load UI commands",
+        "settings entry",
+        "rotation rendering"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "ROM fixture gameplay correctness",
+        "deterministic control outcome independent of autonomous animation",
+        "validated capture of continuously animated screens without waiting for panel settlement",
+        "actual save-state round trip",
+        "audio",
+        "continuous frame timing",
+        "all controls after rotation"
+      ]
+    },
+    {
+      "id": "hollow_trail",
+      "label": "Hollow Trail",
+      "lifecycle": "legacy",
+      "case_ids": [
+        "trail"
+      ],
+      "intended_checks": [
+        "forward/reverse movement changes rendered scene"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "chapter progression",
+        "puzzle/game state",
+        "save/reload",
+        "input timing and completion"
+      ]
+    },
+    {
+      "id": "lists",
+      "label": "Lists",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "today",
+        "all-tasks",
+        "new-list"
+      ],
+      "intended_checks": [
+        "Today/All Tasks views",
+        "scroll to New List",
+        "open and cancel list creation"
+      ],
+      "paired_reachability": "blocked_nested_image_path; diagnostic fixture is separate",
+      "unimplemented_checks": [
+        "list and task create/rename/delete",
+        "checkbox/filter transitions",
+        "due/priority/reminder editing",
+        "delete confirmation/undo",
+        "persistence"
+      ]
+    },
+    {
+      "id": "model_viewer",
+      "label": "3D Viewer",
+      "lifecycle": "legacy",
+      "case_ids": [
+        "model"
+      ],
+      "intended_checks": [
+        "shading mode",
+        "rotation, pan and zoom visible geometry changes"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "model import",
+        "malformed geometry",
+        "exact camera transforms",
+        "all shading modes and model selection"
+      ]
+    },
+    {
+      "id": "obd-dashboard",
+      "label": "OBD Dashboard",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "dashboard"
+      ],
+      "intended_checks": [
+        "panel switch and empty-module UI"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "live PID acquisition",
+        "unit conversions",
+        "reconnect",
+        "vehicle protocol errors",
+        "stale data handling"
+      ]
+    },
+    {
+      "id": "obd-test",
+      "label": "OBD Test",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "module"
+      ],
+      "intended_checks": [
+        "module-search command and unavailable/search state"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "ELM327 connection and handshake",
+        "command response parsing",
+        "protocol selection",
+        "vehicle DTC and PID behavior"
+      ]
+    },
+    {
+      "id": "points_in_time",
+      "label": "Points in Time",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "points",
+        "point-type",
+        "point-time",
+        "point-duration",
+        "point-notify",
+        "add-point"
+      ],
+      "intended_checks": [
+        "point editor",
+        "notification/warning/day/enabled controls",
+        "nested type/time/duration/notify pages",
+        "New Point entry"
+      ],
+      "paired_reachability": "blocked_nested_image_path; diagnostic fixture is separate",
+      "unimplemented_checks": [
+        "save/cancel verification and persistence",
+        "notification delivery",
+        "point recurrence across days/timezones",
+        "schedule conflicts"
+      ]
+    },
+    {
+      "id": "stopwatch",
+      "label": "Stopwatch",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "lap"
+      ],
+      "intended_checks": [
+        "start",
+        "elapsed digits change",
+        "pause remains unchanged",
+        "first reset asks confirmation and preserves elapsed digits",
+        "second reset restores exact fresh zero display"
+      ],
+      "paired_reachability": "attemptable_unmodified_pair",
+      "unimplemented_checks": [
+        "leave/reopen running/paused persistence",
+        "reboot recovery",
+        "RTC correction",
+        "maximum duration",
+        "storage errors",
+        "no lap feature is asserted by the historical case name"
+      ]
+    },
+    {
+      "id": "timecard",
+      "label": "Time Card",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "weeks"
+      ],
+      "intended_checks": [
+        "week selection round trip",
+        "week/day navigation",
+        "punch editor entry and cancel preserving day values"
+      ],
+      "paired_reachability": "blocked_nested_image_path; diagnostic fixture is separate",
+      "unimplemented_checks": [
+        "set/save punch",
+        "invalid time rejection",
+        "totals and lunch calculations",
+        "correction/delete",
+        "export",
+        "persistent history"
+      ]
+    },
+    {
+      "id": "waterfall",
+      "label": "RF Spectrogram",
+      "lifecycle": "foreground",
+      "case_ids": [
+        "spectrum"
+      ],
+      "intended_checks": [
+        "waterfall/spectrum tab navigation",
+        "capture retry/unavailable state",
+        "explicit exit control"
+      ],
+      "paired_reachability": "blocked_nested_image_path; diagnostic fixture is separate",
+      "unimplemented_checks": [
+        "real RF sample capture",
+        "frequency/level calibration",
+        "waterfall time scale",
+        "saturation/noise behavior",
+        "capture persistence"
+      ]
+    }
+  ],
+  "core_os_features": [
+    {
+      "id": "verified_pair_and_admission",
+      "implemented": [
+        "paired firmware/SD digests and payload contracts",
+        "boot application/driver admission and expected inventory"
+      ],
+      "unimplemented": [
+        "corrupt/absent SD recovery",
+        "storage capacity and allocation failure injection",
+        "untrusted catalog/payload rejection matrix"
+      ]
+    },
+    {
+      "id": "foreground_lifecycle",
+      "implemented": [
+        "matching requested ELF entry",
+        "launch ordering through Springboard",
+        "successful return/unload and post-exit redraw",
+        "Home dock restored"
+      ],
+      "unimplemented": [
+        "every app-to-app transition",
+        "background resource contention",
+        "repeated switching soak and memory growth"
+      ]
+    },
+    {
+      "id": "resident_and_legacy_policy",
+      "implemented": [
+        "separate launch-role inventory",
+        "legacy-aware entry/exit checks",
+        "nested-path diagnostic outcome separation"
+      ],
+      "unimplemented": [
+        "legacy checkpoint recovery during forced interruption",
+        "full loader ABI failure matrix"
+      ]
+    },
+    {
+      "id": "input_and_focus",
+      "implemented": [
+        "touch, button, swipe navigation",
+        "nested editor cancellation before parent exit",
+        "keyboard cancellation without accepting a draft"
+      ],
+      "unimplemented": [
+        "held/cancelled contacts",
+        "simultaneous physical input",
+        "contact rotation remapping",
+        "focus ownership under asynchronous alerts"
+      ]
+    },
+    {
+      "id": "settings_transactions",
+      "implemented": [
+        "visible changed selection",
+        "Keep and Discard semantics",
+        "explicit Save plus reopen",
+        "cancelled timer edit leaves stored value unchanged"
+      ],
+      "unimplemented": [
+        "power-loss atomicity",
+        "save conflict injection",
+        "native storage unavailable/reload",
+        "time-zone DST gaps/folds"
+      ]
+    },
+    {
+      "id": "clock_timers_and_alarms",
+      "implemented": [
+        "elapsed ticking and paused stability",
+        "reset confirmation and exact zero",
+        "future alarm schedule cancellation",
+        "zero countdown validation"
+      ],
+      "unimplemented": [
+        "alert delivery/dismiss and recurring schedules",
+        "RTC discontinuity and clock correction",
+        "reboot restoration",
+        "overnight/calendar rollover"
+      ]
+    },
+    {
+      "id": "ownership_cleanup",
+      "implemented": [
+        "explicit USB Stop receipt before Home",
+        "runtime retention/panic/assert and load failure detection"
+      ],
+      "unimplemented": [
+        "USB host write/eject recovery",
+        "radio cleanup under active peer traffic",
+        "SD media replacement while owned"
+      ]
+    },
+    {
+      "id": "display",
+      "implemented": [
+        "nonblank 480x800 screenshots",
+        "semantic OCR and bounded pixel regions",
+        "exact calculator display references",
+        "value/selection ROI restoration"
+      ],
+      "unimplemented": [
+        "physical e-paper ghosting and refresh quality",
+        "backlight/color-temperature output",
+        "all orientation/power transitions"
+      ]
+    },
+    {
+      "id": "serial_update_protocol",
+      "implemented": [],
+      "separate_existing_suite": "docs/native-update-procedure/draft.json: 46 cases / 85 variants describes serial update and preservation protocol; do not count as executed emulator UI features.",
+      "unimplemented": [
+        "execute the separate frozen update matrix with its required target/serial equipment"
+      ]
+    }
+  ],
+  "hardware_only": [
+    {
+      "id": "touch_and_keys",
+      "checks": [
+        "physical touch calibration, noise, long press and cancellation",
+        "physical key debounce and wake source timing"
+      ]
+    },
+    {
+      "id": "power_and_panel",
+      "checks": [
+        "battery gauge versus measured cell voltage",
+        "charging and low-battery shutdown",
+        "real sleep current and physical wake behavior",
+        "e-paper ghosting, partial/full refresh quality, frontlight and warm-channel output"
+      ]
+    },
+    {
+      "id": "wifi_and_ble",
+      "checks": [
+        "Wi-Fi scan/association/DHCP against real access points",
+        "Bluetooth pairing/bonding and HID delivery to real peers",
+        "RF advertising capture and reconnect under interference"
+      ]
+    },
+    {
+      "id": "usb_mass_storage",
+      "checks": [
+        "host USB enumeration and SCSI traffic",
+        "actual sector writes and read-back integrity",
+        "safe eject/cable removal during write and host suspend/resume",
+        "SD ownership release with real PHY and media"
+      ]
+    },
+    {
+      "id": "external_data",
+      "checks": [
+        "ELM327/vehicle PID and DTC behavior",
+        "RF source acquisition and calibration",
+        "audio output where supported"
+      ]
+    },
+    {
+      "id": "physical_storage",
+      "checks": [
+        "SD card compatibility, removal/reinsertion and brownout integrity",
+        "real flash power interruption and recovery"
+      ]
+    }
+  ]
+}

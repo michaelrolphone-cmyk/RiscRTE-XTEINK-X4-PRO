@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent
 CLI = ROOT / "eink-qemu.app/Contents/MacOS/eink-qemu"
 ENGINE = ROOT / "engine-src/build"
 CHECK = ROOT / "reader-simulator/emulator/check.py"
+SHARE = ROOT / "eink-qemu.app/Contents/Resources/qemu/share"
 BOARD = "X4 Pro"
 PROFILE = "x4pro"
 GUEST = "factory-candidate-erases-data-0x0.bin"
@@ -58,11 +59,18 @@ def seed(kit, folder):
 def execute(kit, stock, calibrated, scenario, out, cold):
     sim = read_module("reader_check", CHECK)
     require(sim.MACHINE[BOARD] == PROFILE, "unexpected simulator mapping")
-    env = dict(os.environ, EINK_QEMU_SHARE=str(ROOT / "eink-qemu.app/Contents/Resources/qemu/share"))
+    env = dict(os.environ, EINK_QEMU_SHARE=str(SHARE))
     env.pop("EINK_QEMU_BIN", None)
     with tempfile.TemporaryDirectory(prefix="x4-ui-") as tmp:
         folder = Path(tmp)
         inventory, table = seed(kit, folder)
+        provenance = dict(
+            factory=digest(kit / GUEST), sd=digest(kit / CARD), payload_files=len(table),
+            apps=len(inventory["apps"]), drivers=len(inventory["drivers"]),
+            emulator=digest((ROOT / "eink-qemu.app/Contents/Resources/qemu/bin" if stock else ENGINE)
+                            / "qemu-system-xtensa"),
+            cli=digest(CLI), stock=stock, cold_gauge=stock or cold, calibrated=calibrated,
+            reader_check=digest(CHECK), steps=scenario)
         cmd = [str(CLI), "run", str(kit / GUEST), "--machine", PROFILE, "--out", str(out),
                "--timeout", "180", "--ready-timeout", "180", "--ready-quiet", "3", "--input-quiet", "0"]
         if not stock:
@@ -76,25 +84,36 @@ def execute(kit, stock, calibrated, scenario, out, cold):
         for name in ("Apps", "Drivers", "fonts"):
             cmd.extend(["--put", str(folder / name)])
         cmd += scenario
-        proc = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=420)
-    out.mkdir(parents=True, exist_ok=True)
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=420)
+        except subprocess.TimeoutExpired as exc:
+            # Preserve the receipt and input identities even when firmware hangs.
+            out.mkdir(parents=True, exist_ok=True)
+            for name, content in (("stdout", exc.stdout), ("stderr", exc.stderr)):
+                if isinstance(content, bytes):
+                    content = content.decode(errors="replace")
+                (out / ("cli." + name)).write_text(content or "")
+            raise RuntimeError("emulator exceeded 420 seconds; partial evidence retained") from exc
+        finally:
+            # The reader CLI requires --out to be absent or empty on entry.
+            # Keep metadata in memory until it has admitted the run directory.
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "provenance.json").write_text(json.dumps(provenance, indent=2))
     (out / "cli.stderr").write_text(proc.stderr)
     (out / "cli.stdout").write_text(proc.stdout)
-    (out / "provenance.json").write_text(json.dumps(dict(
-        factory=digest(kit / GUEST), sd=digest(kit / CARD), payload_files=len(table),
-        apps=len(inventory["apps"]), drivers=len(inventory["drivers"]),
-        emulator=digest((ROOT / "eink-qemu.app/Contents/Resources/qemu/bin" if stock else ENGINE)
-                        / "qemu-system-xtensa"),
-        stock=stock, cold_gauge=stock or cold, calibrated=calibrated,
-        reader_check=digest(CHECK), steps=scenario), indent=2))
     console = (out / "log.txt").read_text(errors="replace") if (out / "log.txt").exists() else ""
+    # app_main-only applications legitimately have no optional init hook.
+    # Runtime emits no-init-hook only when admission succeeded; the caller
+    # still has to prove actual entry, feature outcomes and successful exit.
     errors = re.findall(r"(?im)^.*(?:RTE_BOOT error=|PORTABLE_APP error=|stage=app-retain|"
-                        r"app init skipped|phase=init-or-entry-rejected|Guru Meditation|panic'ed|"
+                        r"app init skipped(?! file=\S+ reason=no-init-hook(?:\s|$))|"
+                        r"app load end file=\S+ result=failed|phase=init-or-entry-rejected|Guru Meditation|panic'ed|"
                         r"abort\(\) was called|assert failed:|Backtrace:).*", console)
     require(not errors, "firmware error: " + str(errors[:3]))
     require(proc.returncode == 0, "emulator failed: " + proc.stderr[-500:] + proc.stdout[-500:])
     events = [json.loads(s) for s in proc.stdout.splitlines() if s.startswith("{")]
     require(events and events[-1].get("type") == "end" and events[-1]["ok"], "incomplete emulation")
+    require(not any(e.get("ok") is False for e in events), "failed emulator step")
     require(not any(e.get("restarts", 0) for e in events), "unexpected reboot")
     require(console.count("ESP-ROM:") <= 1, "repeat ROM boot")
     require("RTE_BOOT state=idle" not in console, "premature return to idle")

@@ -1,0 +1,35 @@
+name: X4 emulator harness host checks
+on:
+  pull_request:
+    paths:
+      - tools/x4_bench_125/**
+      - tools/x4_bench_124/emulator/x4_ui.py
+      - .github/workflows/x4-emulator-harness.yml
+  push:
+    branches: [collapse/x4-remaining-20261115]
+    paths:
+      - tools/x4_bench_125/**
+      - tools/x4_bench_124/emulator/x4_ui.py
+      - .github/workflows/x4-emulator-harness.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  harness-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Reject invalid plans and false-positive evidence
+        run: python -B tools/x4_bench_125/features/test_runner.py -v
+      - name: List all guest scenarios without starting an emulator
+        run: python -B tools/x4_bench_125/test_125.py --suite features --list
+      # This job tests the host harness. No firmware or physical-device pass
+      # can be inferred from it. The exact-kit fixture test explicitly skips
+      # when the offline pair is not supplied; run it locally with X4_KIT.
