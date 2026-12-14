@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "validation_date_local": "2026-12-13",
+  "timezone": "America/Boise",
+  "source_baseline": "a19a41e8b2128b11d438fba0d0a0b9ea3a8bf15d",
+  "existing_pr": 56,
+  "catalog": {
+    "apps": 28,
+    "drivers": 33,
+    "sd_files": 78,
+    "resident_including_host": 25,
+    "legacy": 3,
+    "store_apps": 18
+  },
+  "implementation": {
+    "recovered_scenarios": 71,
+    "current_scenarios": 75,
+    "application_ids": 28,
+    "new_cases": [
+      "error-clear",
+      "countdown-zero",
+      "format-cancel",
+      "sleep-cancel"
+    ],
+    "source_sha256": {
+      "tools/x4_bench_125/test_125.py": "056af278f185ec40d0fef7db70d69389749d8287079a1a8f1e00e04fc14de67b",
+      "tools/x4_bench_124/emulator/x4_ui.py": "02136b2eec86d122d34802fc659e5cfa8b812d7f5472e2e3530309599528f397",
+      "tools/x4_bench_125/features/__init__.py": "651f864be4ce7ffdc64bd7a6d6f8b4ef6be7131e58e3be906cdcfec98c6945cc",
+      "tools/x4_bench_125/features/fixture.py": "a5147bfdef790a718539dd8be44e0605311f643c7a3f201dddad0760f5a18efb",
+      "tools/x4_bench_125/features/flows.py": "1cc2207b81a29a8e7f2bd09a4cfe61f80d8960ee399a8ec7a5f0565004cab6a8",
+      "tools/x4_bench_125/features/runner.py": "3622f37827deee86a81ebdeb7866733394bc3c436627813da8af19e4410e936c",
+      "tools/x4_bench_125/features/test_runner.py": "bd0aeb711875c0e2a387bba25788660fa8addb45e3418c24f9d345152297d681"
+    },
+    "scope": "Harness and test plans only; no firmware or paired payload changes",
+    "commit": "1074a685015caa2d8aec9298798939511cfd64ff"
+  },
+  "actual_guest_execution": [
+    {
+      "scenario": "original calibrated switch",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 179.714,
+      "app_visits": [
+        "files",
+        "store",
+        "settings",
+        "store"
+      ],
+      "scenario_count": 1,
+      "app_visit_count": 4,
+      "mac_run_id": "125-20261214T052712-166915Z",
+      "calibrated": true,
+      "unmodified_pair": true,
+      "factory_sha256": "aa60b27bbc036e25ebbed39171ab12cb4173c3f85b5463900ec883119f91865f",
+      "sd_sha256": "d4c5598b2d7f7c6022f53bcd0bb5479b90f3dd1fb53a9a8936f55d1f3a09928d",
+      "engine_sha256": "ab86bdb4c72629f186a4451b1466402d5df18f9a0e0c1fb9290dff3d4d476f82",
+      "reader_check_sha256": "5e2e76c2c660e9ad02229ef587421bdcc121a15f6fa088119c2ac3e6dfe35951",
+      "installed_harness_note": "Executable content matches pinned test_125.py; installed file differs by one final newline."
+    }
+  ],
+  "host_tests": {
+    "tests": 27,
+    "exit_code": 0,
+    "duration_seconds": 2.882,
+    "utc": "2026-12-14T06:00:26.019572+00:00",
+    "kit_provided": true,
+    "status": "passed",
+    "scope": "Host harness and actual paired-kit integrity; no guest UI execution"
+  },
+  "evidence_reanalysis": {
+    "status": "completed_with_one_assertion_failure",
+    "fresh_guest_execution": false,
+    "source_run": "features-20261213T165727-995376Z",
+    "same_actions_required": true,
+    "same_factory_sd_and_timing_required": true,
+    "capture_receipts_inputs_guest_timestamps_and_pixel_hashes_checked": true,
+    "passed": 1,
+    "failed": 1,
+    "cases": [
+      {
+        "case": "folders",
+        "app": "file_browser",
+        "status": "failed",
+        "checkpoint_counts": {
+          "passed": 5,
+          "failed": 1,
+          "not_run": 0
+        },
+        "errors": [
+          "scroll: expected panel region did not change"
+        ],
+        "app_entered": true,
+        "execution_state": "replayed",
+        "failure_stage": "assertion"
+      },
+      {
+        "case": "model",
+        "app": "model_viewer",
+        "status": "passed",
+        "checkpoint_counts": {
+          "passed": 8,
+          "failed": 0,
+          "not_run": 0
+        },
+        "errors": [],
+        "app_entered": true,
+        "execution_state": "replayed",
+        "failure_stage": null
+      }
+    ],
+    "files_scroll_detail": {
+      "changed_pixels": 0,
+      "minimum_required": 200,
+      "interpretation": "Saved original-pair run did not visibly scroll; current assertion correctly fails. This is historical evidence reanalysis, not a fresh reproduction or root-cause proof."
+    }
+  },
+  "linux_engine_build": {
+    "status": "passed",
+    "source_pins": {
+      "eink_qemu": "08ab82fc6a74e6dbde3aac9cd118f7191b543261",
+      "reader_simulator": "1a931dd72427ef0ca96d757d77a588ac14b0f52e"
+    },
+    "engine_version": "QEMU emulator version 11.1.2",
+    "engine_sha256": "224f934af2afb25533518efcbb6ecc805cbd0dbee645509c5dab22aa35323858",
+    "cli": {
+      "version": "0.9.3",
+      "url": "https://github.com/serialx/eink-qemu/releases/download/0.9.3/eink-qemu-cli-0.9.3-x86_64-unknown-linux-gnu.tar.xz",
+      "archive_sha256": "29655f106f70af7c3219fa7bce74e2fdbe00724eca5755608adde1b26a49db3f",
+      "binary_sha256": "a382e5b9fd4b4c6bd6502987b0c0af1f0bf6420d42b114a061c6483b35359207",
+      "published_checksum_verified": true
+    },
+    "patches": {
+      "x4-gpio.patch": "a19ee4899ae813849315e526280da54de454892f10b0636806d09b43dd265b63",
+      "cw2017.patch": "6eb1cd89523ace997d42ff7dfaad4de94330a20e5ffedf1548344c36eb5390b8"
+    },
+    "guest_execution_proven": false
+  },
+  "unexecuted": {
+    "fresh_current_suite": {
+      "status": "not_run",
+      "scenarios": 75,
+      "new_scenarios_fresh_guest_passes": 0
+    },
+    "mac": {
+      "expanded_suite_installed": false,
+      "expanded_suite_submitted": false,
+      "original_raw_capture_operation": "claimed_no_result",
+      "read_only_progress_operation": "claimed_no_result",
+      "last_reconciliation_utc": "2026-12-14T05:48:51.911Z",
+      "controller_health": "active, terminal consumer degraded",
+      "replayed_operations": false
+    },
+    "linux_pilot_v1": {
+      "status": "not_run",
+      "attempts": 8,
+      "reason": "Harness wrote provenance before CLI empty-output-directory admission; fixed and regression-tested."
+    },
+    "linux_pilot_v2": {
+      "status": "not_run",
+      "attempts": 8,
+      "cases": [
+        "ssid",
+        "usb",
+        "countdown-zero",
+        "arithmetic",
+        "format-cancel",
+        "model",
+        "keys",
+        "error-clear"
+      ],
+      "guest_boots": 0,
+      "failed_feature_checkpoints": 0,
+      "unexecuted_feature_checkpoints": 68,
+      "reason": "Local Unix listener creation denied with EPERM before QEMU spawn",
+      "original_summary_note": "The earlier result schema counted eight failed execution attempts; none is a firmware feature failure."
+    },
+    "linux_escalated_retry": {
+      "status": "not_run",
+      "command_executed": false,
+      "reason": "Executor rejected documented require_escalated request because sandbox_approval and request_permissions are false",
+      "attempted_once": true,
+      "subsequent_runtime_retries": false
+    },
+    "raw_hmp_capture": {
+      "status": "unvalidated",
+      "integrated_into_harness": false
+    },
+    "diagnostic_nested_fixture": {
+      "status": "not_run",
+      "apps": [
+        "points_in_time",
+        "contexts",
+        "lists",
+        "ble_scanner",
+        "timecard",
+        "waterfall"
+      ]
+    }
+  },
+  "hardware_only": {
+    "status": "not_tested",
+    "areas": [
+      "physical touch and keys",
+      "power, charging, sleep and wake",
+      "e-paper and frontlight",
+      "Wi-Fi/BLE association and peer transfer",
+      "real USB host and SD media I/O",
+      "vehicle and RF sources",
+      "power-loss storage durability"
+    ]
+  },
+  "prior_firmware_findings": {
+    "status": "historical_not_newly_reproduced",
+    "examples": [
+      "six nested-path apps not reachable",
+      "Settings save/quick-action retention",
+      "Reader loader/import failure",
+      "Hollow Trail memory budget",
+      "Stopwatch sleeping while running"
+    ],
+    "policy": "Existing tracked repairs preserved; no firmware repair claim from this test-only change."
+  },
+  "github_ci": {
+    "status": "passed",
+    "run_id": 49223907271,
+    "url": "https://github.com/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/actions/runs/49223907271",
+    "scope": "Host harness contracts only; no emulator or board qualification",
+    "job_id": 151431612287,
+    "tests": 27,
+    "passed": 26,
+    "skipped": 1,
+    "skip_reason": "exact offline kit not supplied to CI",
+    "source_commit": "1074a685015caa2d8aec9298798939511cfd64ff"
+  },
+  "evidence_manifest_sha256": {
+    "baseline/result.json": "14165208c85603aabd88c84e14d5e3de16d8daf16ea7fc45eeada1be17543c0a",
+    "baseline/provenance.json": "b912db77bfabaacfb0f03da6aeb88877c92a76dc1524cb14ad1afab85a1e1ace",
+    "baseline/log.txt": "05e47e8237667959d70c590ca4a9ac6ad7c13d5444381a31e02c338191a1e484",
+    "baseline/cli.stdout": "1407a37bef279a4bb3a671ad8c170c88f3c387e5b7c8d7fd9d7b2079040dabd5",
+    "host/validation-host-final.json": "a62465c8c97ab98626bbc8fe798bd1b17a441eb650a91e25375c019d335b3d02",
+    "reanalysis/model/result.json": "37fb640a4a85b7e77212c24e66f97cb9a361b044a3a0c575cf21a2446fb3e271",
+    "reanalysis/folders/result.json": "5c136caa9672b69dee092e1748b5d4cd1c1a4766f0a09ed3a42e4e2ec5ac284a",
+    "linux/build-provenance.json": "6e203377ce16e35f768e22c9ecbec9ac57fadc515f3aeb92f5b846e24be020d1",
+    "linux/execution-block.json": "9979048bb89acb2f6877c6279275cc9e37527c5b4945d4d9081782f9f4095695",
+    "mac/final-reconciliation.json": "6febf2ff2a1c6d9896a5f9c044294799c7dca7e44b55f8a73e8eb7e880efe7bb",
+    "host/github-host-ci.log": "b64aeae4f554baebbcffb6c64ad167f4b6ceacd3a1f6230119e604ffe6c27c14"
+  }
+}
