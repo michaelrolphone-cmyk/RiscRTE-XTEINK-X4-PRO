@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "purpose": "Hosted ordinary-driver ABI compatibility check. This is not the selected resident native or a product composition lock.",
+  "runtime": {
+    "repository": "michaelrolphone-cmyk/RiscRTE",
+    "commit": "b25b1d467a557e8d693211cff2eff959eb9c79de",
+    "version": "0.2.2"
+  },
+  "shared": {
+    "repository": "michaelrolphone-cmyk/T5S3-Reader",
+    "commit": "29276b4e1cff7819af065a77cf64805f6d5a12ce"
+  }
+}

@@ -1,0 +1,64 @@
+name: X4 successor update preparation binding
+on:
+  pull_request:
+    paths:
+      - docs/native-update-procedure/successor-*
+      - .github/workflows/x4-update-successor-binding.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bind:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PRODUCT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the procedure only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PRODUCT_SHA }}
+          persist-credentials: false
+          path: procedure
+      - name: Check out immutable producer source
+        uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO
+          ref: e4e66680d8e59d9e2d44a1d93beeb8803417a223
+          persist-credentials: false
+          path: producer
+      - name: Check out frozen coverage matrix
+        uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: b3a846b5252c00a849c560ced936b1ce4baab260
+          persist-credentials: false
+          path: matrix
+      - name: Bind exact prior preparation artifact, no rebuild or substitution
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C procedure rev-parse HEAD)" = "$PRODUCT_SHA"
+          test "$(git -C producer rev-parse HEAD)" = e4e66680d8e59d9e2d44a1d93beeb8803417a223
+          test "$(git -C matrix rev-parse HEAD)" = b3a846b5252c00a849c560ced936b1ce4baab260
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46189166534" > "$RUNNER_TEMP/x4-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15280703913" > "$RUNNER_TEMP/x4-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15280703913/zip" > "$RUNNER_TEMP/x4-candidate.zip"
+          python3 procedure/docs/native-update-procedure/successor-bind.py \
+            --product producer --matrix matrix --run "$RUNNER_TEMP/x4-run.json" \
+            --metadata "$RUNNER_TEMP/x4-artifact.json" --artifact "$RUNNER_TEMP/x4-candidate.zip" \
+            --output "$RUNNER_TEMP/x4-successor-receipt"
+          for root in procedure producer matrix; do
+            test -z "$(git -C "$root" status --porcelain)"
+          done
+          echo 'Verified preparation binding only. All 46 cases and 85 variants remain unexecuted.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain only the hashed inventory and unexecuted draft
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: x4-successor-preparation-${{ env.PRODUCT_SHA }}
+          path: ${{ runner.temp }}/x4-successor-receipt/
+          if-no-files-found: error
+          retention-days: 30

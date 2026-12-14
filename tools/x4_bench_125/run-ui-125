@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd "${X4_UI_HOME:-$HOME/Developer/RiscRTE-X4-UI}"
+exec ./buildenv/bin/python3 -B ./test_125.py "$@"

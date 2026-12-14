@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+exec ./buildenv/bin/python3 -B ./x4_ui.py "$@"
