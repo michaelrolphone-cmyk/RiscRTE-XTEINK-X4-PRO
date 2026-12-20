@@ -32,6 +32,42 @@ spec.loader.exec_module(fixture)
 
 
 class NativeCandidateContracts(unittest.TestCase):
+    def test_x4_startup_receipt_requires_exact_route_mutations(self):
+        def edge(i, t):
+            return {'instruction': i, 'target': t}
+
+        observer = edge(20, 30)
+        entry = edge(10, 16)
+        edges = {name: edge(i, i + 100)
+                 for i, name in enumerate(sorted(recipe.X4_REQUIRED_STARTUP_EDGES), 1)}
+        edges[recipe.X4_OBSERVER_EDGE] = observer
+        direct = dict(schema='x4.native-idf61-startup-proof', schema_version=1,
+                      elf_sha256='elf', composition_sha256='composition', hardware_qualified=False,
+                      target_call_edges=edges, observer_route=[observer],
+                      bypass_mutations_rejected=sorted(edges))
+        split = dict(direct, observer_route=[entry, observer],
+                     bypass_mutations_rejected=sorted(edges) + [recipe.X4_SPLIT_ENTRY])
+        for receipt in (direct, split):
+            recipe.require_x4_startup_receipt(receipt, 'elf', 'composition')
+
+        malformed = (
+            dict(split, bypass_mutations_rejected=sorted(edges)),
+            dict(split, bypass_mutations_rejected=sorted(edges) + [recipe.X4_OBSERVER_EDGE]),
+            dict(split, bypass_mutations_rejected=sorted(edges) + ['unrelated mutation']),
+            dict(split, bypass_mutations_rejected=sorted(edges) + [{}]),
+            dict(direct, bypass_mutations_rejected=split['bypass_mutations_rejected']),
+            dict(split, observer_route=[observer, observer]),
+            dict(split, observer_route=[observer, entry]),
+            dict(split, observer_route=[{'instruction': True, 'target': 16}, observer]),
+            dict(split, target_call_edges={k: v for k, v in edges.items() if k != recipe.X4_OBSERVER_EDGE}),
+            dict(split, elf_sha256='wrong'),
+            dict(split, composition_sha256='wrong'),
+            dict(split, hardware_qualified=True),
+        )
+        for receipt in malformed:
+            with self.subTest(receipt=receipt), self.assertRaisesRegex(ValueError, 'Incomplete X4 linked startup proof'):
+                recipe.require_x4_startup_receipt(receipt, 'elf', 'composition')
+
     def test_detached_build_receipt_and_standalone_qualification_rejected(self):
         from types import SimpleNamespace
         args = SimpleNamespace(native_build=Path('/not-a-build'), compiler=Path('/not-a-compiler'))
