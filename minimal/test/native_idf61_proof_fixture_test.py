@@ -12,9 +12,10 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--selection', type=Path, required=True)
 a = p.parse_args()
 selection = dict(line.split('=', 1) for line in a.selection.read_text().splitlines())
-with tempfile.TemporaryDirectory() as name:
-    work = Path(name)
-    source = r'''
+def fixture(split):
+    with tempfile.TemporaryDirectory() as name:
+        work = Path(name)
+        source = r'''
 extern "C" {
 int gpio_set_level(int,int); int rtc_gpio_deinit(int); int gpio_get_level(int);
 int gpio_hold_dis(int); int gpio_hold_en(int);
@@ -36,10 +37,21 @@ extern "C" __attribute__((noinline,noipa)) void __wrap_app_main(){
 }
 extern "C" __attribute__((noinline,noipa)) void main_task(){__wrap_app_main();}
 __attribute__((noinline,noipa)) void setup(){risc_native_startup_error();}
-namespace RiscDiagnostics {__attribute__((noinline,noipa)) void line(const char* s){risc_native_diagnostic_observer(s);}}
+@OBSERVER_ROUTE@
 '''.replace('@COMPOSITION@', selection['composition_sha256']).replace('@PRODUCT@', selection['product_source']).replace('@RUNTIME@', selection['runtime_source'])
-    (work / 'entry.cpp').write_text(source)
-    (work / 'stubs.cpp').write_text('''extern "C" {
+        direct = 'namespace RiscDiagnostics { __attribute__((noinline,noipa)) void line(const char* s) { risc_native_diagnostic_observer(s); } }'
+        through = r"""
+static __attribute__((noinline,noipa)) void observer_split(const char*)
+    asm("_ZN15RiscDiagnostics4lineEPKc$part$0");
+static __attribute__((noinline,noipa)) void observer_split(const char* s){
+ risc_native_diagnostic_observer(s);
+}
+namespace RiscDiagnostics {
+__attribute__((noinline,noipa)) void line(const char* s) { observer_split(s); }
+}
+"""
+        (work / 'entry.cpp').write_text(source.replace('@OBSERVER_ROUTE@', through if split else direct))
+        (work / 'stubs.cpp').write_text('''extern "C" {
 extern volatile unsigned counter;
 int gpio_set_level(int,int){return ++counter;} int rtc_gpio_deinit(int){return ++counter;}
 int gpio_get_level(int){return ++counter;} int gpio_hold_dis(int){return ++counter;}
@@ -50,23 +62,34 @@ void risc_native_diagnostic_drain(){++counter;} void risc_native_diagnostic_read
 void risc_native_diagnostic_read_after(){++counter;} void app_main(){++counter;}
 }
 ''')
-    (work / 'fixture.ld').write_text('''ENTRY(main_task)
+        (work / 'fixture.ld').write_text('''ENTRY(main_task)
 SECTIONS {
  . = 0x42000000; .text : { *(.literal*) *(.text*) }
  .rodata : { *(.rodata*) } .data : { *(.data*) } .bss : { *(.bss*) }
  .rtc_noinit 0x50000000 (NOLOAD) : { *(.rtc_noinit) }
 }
 ''')
-    compiler = os.environ.get('X4_NATIVE_CXX', 'xtensa-esp32s3-elf-g++')
-    for item in ('entry', 'stubs'):
-        subprocess.run([compiler, '-std=c++17', '-Os', '-mlongcalls', '-fno-exceptions', '-fno-rtti',
-                        '-ffunction-sections', '-fdata-sections', '-c', str(work / (item + '.cpp')),
-                        '-o', str(work / (item + '.o'))], check=True)
-    subprocess.run([compiler, '-nostdlib', '-Wl,-T,' + str(work / 'fixture.ld'),
-                    str(work / 'entry.o'), str(work / 'stubs.o'), '-o', str(work / 'fixture.elf')], check=True)
-    subprocess.run(['python3', str(ROOT / 'minimal/test/verify_native_idf61_target.py'),
-                    '--elf', str(work / 'fixture.elf'), '--selection', str(a.selection.resolve()),
-                    '--output', str(work / 'proof.json')], check=True)
-    result = json.loads((work / 'proof.json').read_text())
-    assert len(result['bypass_mutations_rejected']) == 5
-print('Synthetic Xtensa proof fixture and five bypass mutations PASS; not a product linked-image qualification')
+        compiler = os.environ.get('X4_NATIVE_CXX', 'xtensa-esp32s3-elf-g++')
+        for item in ('entry', 'stubs'):
+            subprocess.run([compiler, '-std=c++17', '-Os', '-mlongcalls', '-fno-exceptions', '-fno-rtti',
+                            '-ffunction-sections', '-fdata-sections', '-c', str(work / (item + '.cpp')),
+                            '-o', str(work / (item + '.o'))], check=True)
+        subprocess.run([compiler, '-nostdlib', '-Wl,-T,' + str(work / 'fixture.ld'),
+                        str(work / 'entry.o'), str(work / 'stubs.o'), '-o', str(work / 'fixture.elf')], check=True)
+        subprocess.run(['python3', str(ROOT / 'minimal/test/verify_native_idf61_target.py'),
+                        '--elf', str(work / 'fixture.elf'), '--selection', str(a.selection.resolve()),
+                        '--output', str(work / 'proof.json')], check=True)
+        result = json.loads((work / 'proof.json').read_text())
+        expected = {'main_task -> __wrap_app_main', '__wrap_app_main -> risc_x4_native_ready',
+                    '__wrap_app_main -> app_main', '_Z5setupv -> risc_native_startup_error',
+                    '_ZN15RiscDiagnostics4lineEPKc -> risc_native_diagnostic_observer'}
+        if split:
+            expected.add('_ZN15RiscDiagnostics4lineEPKc -> compiler split')
+        assert len(result['bypass_mutations_rejected']) == len(expected)
+        assert set(result['bypass_mutations_rejected']) == expected
+        assert len(result['observer_route']) == (2 if split else 1)
+        assert not result['hardware_qualified']
+
+fixture(False)
+fixture(True)
+print('Direct and split synthetic Xtensa proofs and all 11 bypass mutations PASS; not product qualification')
