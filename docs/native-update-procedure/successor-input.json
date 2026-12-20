@@ -1,0 +1,17 @@
+{
+  "product": {
+    "revision": "e4e66680d8e59d9e2d44a1d93beeb8803417a223",
+    "repository": "michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO",
+    "workflow": ".github/workflows/native-paired-consolidation.yml"
+  },
+  "artifact": {
+    "id": 15280703913,
+    "run_id": 46189166534,
+    "name": "x4-native-paired-124-candidate-e4e66680d8e59d9e2d44a1d93beeb8803417a223",
+    "bytes": 45732587,
+    "sha256": "28dd5df918a90db7c59da84e7da15bc6ead706dc31a504c362d0c17d599b03f7",
+    "expires_at": "2026-12-28T21:14:10Z"
+  },
+  "shared_revision": "b3a846b5252c00a849c560ced936b1ce4baab260",
+  "scope": "Separate, noninstallable software preparation. Historical lock unchanged."
+}

@@ -1,0 +1,125 @@
+diff --git a/hw/gpio/esp32s3_gpio.c b/hw/gpio/esp32s3_gpio.c
+index 683711a..dd75cb8 100644
+--- a/hw/gpio/esp32s3_gpio.c
++++ b/hw/gpio/esp32s3_gpio.c
+@@ -6,8 +6,8 @@
+  * lines) nor enabled as outputs read as 1, as if pulled up. Outputs are
+  * reported on "pin-out" lines (1 while not enabled), and the levels of the
+  * RTC pads GPIO0..21 on "rtc-pad" lines for the RTC controller's deep-sleep
+- * wake. The GPIO matrix and IO_MUX are not modeled: the board wiring
+- * connects pins directly.
++ * wake. Matrix output selection and IO_MUX configuration support
++ * register readback. Board wiring still connects pins directly.
+  *
+  * Copyright (c) 2023 Espressif Systems (Shanghai) Co. Ltd.
+  *
+@@ -51,6 +51,8 @@
+ #define R_PIN48         (R_PIN0 + 4 * 48)
+ #define R_STATUS_NEXT   0x14C
+ #define R_STATUS_NEXT1  0x150
++#define R_FUNC_OUT      0x554
++#define R_FUNC_LAST     (R_FUNC_OUT + 4 * (ESP32S3_GPIO_COUNT - 1))
+ #define R_DATE          0x6FC
+ 
+ #define PIN_INT_TYPE(v) (((v) >> 7) & 0x7)
+@@ -139,6 +141,9 @@ static uint64_t gpio_read(void *opaque, hwaddr addr, unsigned int size)
+ {
+     ESP32S3GPIOState *s = opaque;
+ 
++    if (addr >= R_FUNC_OUT && addr <= R_FUNC_LAST) {
++        return s->func_out[(addr - R_FUNC_OUT) / 4];
++    }
+     if (addr >= R_PIN0 && addr <= R_PIN48) {
+         return s->pin[(addr - R_PIN0) / 4];
+     }
+@@ -169,6 +174,11 @@ static void gpio_write(void *opaque, hwaddr addr, uint64_t value, unsigned int s
+     ESP32S3GPIOState *s = opaque;
+     uint64_t v = (uint32_t)value;
+ 
++    if (addr >= R_FUNC_OUT && addr <= R_FUNC_LAST) {
++        s->func_out[(addr - R_FUNC_OUT) / 4] = value & 0xfff;
++        return;
++    }
++
+     if (addr >= R_PIN0 && addr <= R_PIN48) {
+         s->pin[(addr - R_PIN0) / 4] = value;
+         gpio_update(s);
+@@ -199,6 +209,30 @@ static void gpio_write(void *opaque, hwaddr addr, uint64_t value, unsigned int s
+     gpio_update(s);
+ }
+ 
++/* Per-pin mux register n is at 4 + 4*n. Preserve guest writes, not
++ * board-specific expected values. Pin routing and analog effects stay fixed. */
++static uint64_t iomux_read(void *opaque, hwaddr addr, unsigned size)
++{
++    ESP32S3GPIOState *s = opaque;
++    return addr >= 4 && addr <= sizeof(s->mux) ? s->mux[addr / 4 - 1] : 0;
++}
++
++static void iomux_write(void *opaque, hwaddr addr, uint64_t value, unsigned size)
++{
++    ESP32S3GPIOState *s = opaque;
++    if (addr >= 4 && addr <= sizeof(s->mux)) {
++        s->mux[addr / 4 - 1] = value;
++    }
++}
++
++static const MemoryRegionOps iomux_ops = {
++    .read = iomux_read,
++    .write = iomux_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .impl.min_access_size = 4,
++    .impl.max_access_size = 4,
++};
++
+ static const MemoryRegionOps gpio_ops = {
+     .read = gpio_read,
+     .write = gpio_write,
+@@ -210,6 +244,10 @@ static void esp32s3_gpio_reset_hold(Object *obj, ResetType type)
+     ESP32S3GPIOState *s = ESP32S3_GPIO(obj);
+     s->out_reg = s->enable = s->status = 0;
+     memset(s->pin, 0, sizeof(s->pin));
++    memset(s->mux, 0, sizeof(s->mux));
++    for (unsigned i = 0; i < ESP32S3_GPIO_COUNT; i++) {
++        s->func_out[i] = 256;
++    }
+     s->last_in = gpio_in(s);
+ }
+ 
+@@ -233,6 +271,8 @@ static void esp32s3_gpio_init(Object *obj)
+ 
+     memory_region_init_io(&s->iomem, obj, &gpio_ops, s, TYPE_ESP32S3_GPIO, 0x1000);
+     sysbus_init_mmio(sbd, &s->iomem);
++    memory_region_init_io(&s->iomux, obj, &iomux_ops, s, "esp32s3.iomux", 0x2000);
++    sysbus_init_mmio(sbd, &s->iomux);
+     sysbus_init_irq(sbd, &s->irq);
+     qdev_init_gpio_in_named(DEVICE(obj), gpio_set_in, ESP32S3_GPIO_IN, ESP32S3_GPIO_COUNT);
+     qdev_init_gpio_out_named(DEVICE(obj), s->out, ESP32S3_GPIO_OUT, ESP32S3_GPIO_COUNT);
+diff --git a/hw/xtensa/esp32s3.c b/hw/xtensa/esp32s3.c
+index e3986ea..7f19297 100644
+--- a/hw/xtensa/esp32s3.c
++++ b/hw/xtensa/esp32s3.c
+@@ -1078,7 +1078,8 @@ static void esp32s3_machine_init(MachineState *machine)
+     }
+ 
+     esp32s3_soc_add_unimp_device(sys_mem, "esp32s3.rmt", DR_REG_RMT_BASE, 0x1000);
+-    esp32s3_soc_add_unimp_device(sys_mem, "esp32s3.iomux", DR_REG_IO_MUX_BASE, 0x2000);
++    memory_region_add_subregion_overlap(sys_mem, DR_REG_IO_MUX_BASE,
++        sysbus_mmio_get_region(SYS_BUS_DEVICE(&ss->gpio), 1), 0);
+ 
+ 
+     esp32s3_machine_init_sd(ss);
+diff --git a/include/hw/gpio/esp32s3_gpio.h b/include/hw/gpio/esp32s3_gpio.h
+index a9c3a6e..0ebf9ca 100644
+--- a/include/hw/gpio/esp32s3_gpio.h
++++ b/include/hw/gpio/esp32s3_gpio.h
+@@ -23,6 +23,9 @@
+ typedef struct ESP32S3State {
+     SysBusDevice parent_obj;
+     MemoryRegion iomem;
++    MemoryRegion iomux;
++    uint32_t mux[ESP32S3_GPIO_COUNT];
++    uint32_t func_out[ESP32S3_GPIO_COUNT];
+     qemu_irq irq;
+     qemu_irq out[ESP32S3_GPIO_COUNT];
+     qemu_irq wake;          /* a pin with wakeup enabled is at its trigger level */

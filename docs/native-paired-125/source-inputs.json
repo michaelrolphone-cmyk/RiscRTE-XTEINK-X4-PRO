@@ -1,0 +1,29 @@
+{
+  "candidate_version": "0.1.125",
+  "hardware_profile": "x4",
+  "hardware_revision_verified": false,
+  "publication_enabled": false,
+  "schema": 1,
+  "sources": {
+    "image_helper": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-T-Watch-S3",
+      "revision": "74f7491dc470b92dfa41fce41bf0c500f3714a94"
+    },
+    "runtime": {
+      "repository": "michaelrolphone-cmyk/RiscRTE",
+      "revision": "115edeed1a6904154e7f8a7aa4b032b4d4d05aca"
+    },
+    "system": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-System-Apps",
+      "revision": "a9867806f05cda807d8ff1b7266b21bfc437cf9f"
+    },
+    "utilities": {
+      "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+      "revision": "e80172353fcb9e6519ca9d9b2a4d43c69c1bc91d"
+    }
+  },
+  "baseline_sha256": "cce69a8eb3012b066a33cdaca5ef33f92eabba22cddb45bead5f63d45cded088",
+  "baseline_commit": "6cfe184f07116be2ad8195c7ab1b7eb2eb033970",
+  "sdk_commit": "fff9895c82d744c7237be8847347bdd1b07c6643",
+  "scope": "Offline candidate. Replace native app, Files manifest and ELF, cohort, regenerated SPIFFS and bank checksums. Preserve other payloads and SD from baseline."
+}
