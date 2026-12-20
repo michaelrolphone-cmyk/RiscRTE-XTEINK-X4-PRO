@@ -194,6 +194,41 @@ def released_sd_bytes(raw, contract, runtime):
     return files
 
 
+X4_OBSERVER_CALLER = '_ZN15RiscDiagnostics4lineEPKc'
+X4_OBSERVER_EDGE = X4_OBSERVER_CALLER + ' -> risc_native_diagnostic_observer'
+X4_SPLIT_ENTRY = X4_OBSERVER_CALLER + ' -> compiler split'
+X4_REQUIRED_STARTUP_EDGES = {
+    'main_task -> __wrap_app_main', '__wrap_app_main -> risc_x4_native_ready',
+    '__wrap_app_main -> app_main', '_Z5setupv -> risc_native_startup_error',
+    X4_OBSERVER_EDGE,
+}
+
+
+def require_x4_startup_receipt(proof, elf_digest, composition_digest):
+    incomplete = 'Incomplete X4 linked startup proof'
+    require(proof.get('schema') == 'x4.native-idf61-startup-proof' and
+            proof.get('schema_version') == 1 and proof.get('elf_sha256') == elf_digest and
+            proof.get('composition_sha256') == composition_digest and
+            proof.get('hardware_qualified') is False, incomplete)
+    edges = proof.get('target_call_edges')
+    route = proof.get('observer_route')
+    require(isinstance(edges, dict) and set(edges) == X4_REQUIRED_STARTUP_EDGES and
+            isinstance(route, list) and len(route) in (1, 2) and
+            route[-1] == edges[X4_OBSERVER_EDGE], incomplete)
+    for edge in list(edges.values()) + route:
+        require(isinstance(edge, dict) and
+                set(edge) in ({'instruction', 'target'}, {'instruction', 'target', 'literal'}) and
+                all(type(value) is int and value > 0 for value in edge.values()), incomplete)
+    expected = X4_REQUIRED_STARTUP_EDGES
+    if len(route) == 2:
+        require(route[0]['instruction'] != route[1]['instruction'] and
+                route[0]['target'] != route[1]['target'], incomplete)
+        expected = expected | {X4_SPLIT_ENTRY}
+    mutations = proof.get('bypass_mutations_rejected')
+    require(isinstance(mutations, list) and len(mutations) == len(expected) and
+            all(isinstance(name, str) for name in mutations) and set(mutations) == expected, incomplete)
+
+
 def verify_x4_startup(blobs, build, compiler, lock, sources):
     """Run the existing final-linked GPIO1/readiness proof on these exact bytes."""
     text = blobs['x4_selection'].decode()
@@ -217,8 +252,7 @@ def verify_x4_startup(blobs, build, compiler, lock, sources):
             '--selection', safe_path(build, lock['native_files']['x4_selection']['path']),
             '--objdump', compiler.with_name('xtensa-esp-elf-objdump'), '--output', output)
         proof = json.loads(output.read_bytes())
-    require(proof['elf_sha256'] == sha(blobs['firmware_elf']) and
-            len(proof['bypass_mutations_rejected']) == 5 and not proof['hardware_qualified'], 'Incomplete X4 linked startup proof')
+    require_x4_startup_receipt(proof, sha(blobs['firmware_elf']), selection['composition_sha256'])
     return proof
 
 
