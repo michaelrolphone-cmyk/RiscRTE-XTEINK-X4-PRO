@@ -9,6 +9,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from elftools.elf.elffile import ELFFile
@@ -17,6 +18,41 @@ ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('x4_released_proof', ROOT / 'minimal/scripts/prepare_native_runtime.py')
 c = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(c)
+
+
+OBSERVER_CALLER = '_ZN15RiscDiagnostics4lineEPKc'
+OBSERVER = 'risc_native_diagnostic_observer'
+
+
+def observer_edges(elf, symbols):
+    caller, observer = symbols[OBSERVER_CALLER], symbols[OBSERVER]
+    root_edges = c.xtensa_calls(elf, symbols, OBSERVER_CALLER)
+    direct = [edge for edge in root_edges if edge['target'] == observer['st_value']]
+    prefix = re.escape(OBSERVER_CALLER)
+    clones = [(name, sym) for name, sym in symbols.items() if
+              re.fullmatch(prefix + r'\$part\$[0-9]+', name)]
+    targets = {sym['st_value'] for _, sym in clones}
+    through = [edge for edge in root_edges if edge['target'] in targets]
+    if len(direct) == 1 and not through:
+        return direct
+    c.require(not direct and len(through) == len(clones) == 1,
+              'Unproven native X4 diagnostic observer route')
+    name, clone = clones[0]
+    base, size = clone['st_value'], clone['st_size']
+    c.require(clone['st_info']['bind'] == 'STB_LOCAL' and
+              clone['st_info']['type'] == 'STT_FUNC' and
+              clone['st_shndx'] == caller['st_shndx'] and size > 0,
+              'Diagnostic observer split is not a local function in the caller section')
+    for _, other in symbols.items():
+        start = other['st_value']
+        if other is clone or other['st_info']['type'] != 'STT_FUNC':
+            continue
+        c.require(start != base and not (base < start + other['st_size'] and start < base + size),
+                  'Diagnostic observer split aliases another function')
+    terminal = [edge for edge in c.xtensa_calls(elf, symbols, name)
+                if edge['target'] == observer['st_value']]
+    c.require(len(terminal) == 1, 'Unproven X4 compiler split-to-observer call')
+    return [through[0], terminal[0]]
 
 
 def proof(data, selection):
@@ -41,8 +77,7 @@ def proof(data, selection):
     c.require(('X4_SOURCE=' + selection['product_source']).encode() in source, 'Product source marker differs')
     c.require(('RTE_SOURCE=' + selection['runtime_source']).encode() + b'\0' in data, 'Runtime source marker differs')
     edges = [('main_task', '__wrap_app_main'), ('__wrap_app_main', 'risc_x4_native_ready'),
-             ('__wrap_app_main', 'app_main'), ('_Z5setupv', 'risc_native_startup_error'),
-             ('_ZN15RiscDiagnostics4lineEPKc', 'risc_native_diagnostic_observer')]
+             ('__wrap_app_main', 'app_main'), ('_Z5setupv', 'risc_native_startup_error')]
     linked = {}
     for caller, callee in edges:
         c.require(callee in symbols, 'Missing startup target: ' + callee)
@@ -50,6 +85,8 @@ def proof(data, selection):
                    if edge['target'] == symbols[callee]['st_value']]
         c.require(len(matches) == 1, 'Unproven native X4 call: ' + caller + ' -> ' + callee)
         linked[caller + ' -> ' + callee] = matches[0]
+    observer_route = observer_edges(elf, symbols)
+    linked[OBSERVER_CALLER + ' -> ' + OBSERVER] = observer_route[-1]
     c.require(not any(edge['target'] == symbols['app_main']['st_value']
                       for edge in c.xtensa_calls(elf, symbols, 'main_task')), 'IDF task bypasses X4 wrapper')
     stage = '_ZL16stageDigitalRailv'
@@ -72,7 +109,7 @@ def proof(data, selection):
     return {'schema': 'x4.native-idf61-startup-proof', 'schema_version': 1,
             'composition_sha256': selection['composition_sha256'],
             'elf_sha256': hashlib.sha256(data).hexdigest(), 'required_strong_symbols': names,
-            'target_call_edges': linked, 'gpio1_handoff_call_order': rail,
+            'target_call_edges': linked, 'observer_route': observer_route, 'gpio1_handoff_call_order': rail,
             'rtc_record_bytes': 264, 'native_ready_checkpoint': 'risc_x4_native_ready',
             'earliest_scope': 'app_main entry after IDF hardware, cores and PSRAM startup',
             'hardware_qualified': False, 'historical_replay': False}
@@ -118,6 +155,13 @@ def main():
             rejected.append(name)
         else:
             raise AssertionError('Startup/observer bypass mutation admitted: ' + name)
+    if len(result['observer_route']) == 2:
+        try:
+            proof(mutate_edge(data, result['observer_route'][0]), selection)
+        except ValueError:
+            rejected.append(OBSERVER_CALLER + ' -> compiler split')
+        else:
+            raise AssertionError('Compiler split entry bypass mutation admitted')
     result['bypass_mutations_rejected'] = rejected
     a.output.write_text(json.dumps(result, indent=2) + '\n')
     print('X4 native-IDF final ELF startup/ready/gate/observer/RTC proof and bypass rejection PASS')
